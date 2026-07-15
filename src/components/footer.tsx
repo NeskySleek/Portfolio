@@ -1,0 +1,3 @@
+"use client";
+import { Copy, Instagram, Linkedin, X } from "lucide-react";
+export function Footer(){const email="Newman.ogbo.s@gmail.com";return <footer className="footer"><div className="f-footer-top"><span>Find me on</span><Instagram/><X/><Linkedin/><nav><a href="/">Home</a><a href="/work">Design Playground</a><a href="/#projects">My Projects</a><a href="mailto:newman.ogbo.s@gmail.com?subject=CV request">My CV</a><a href="/#about">About Me</a></nav></div><div className="f-email"><strong>{email}</strong><button onClick={()=>navigator.clipboard.writeText(email)}><Copy/> Copy</button></div><div className="f-footer-bottom"><span>With 💜 by Newman &amp; Beko 2026</span><span>V2 · Portfolio</span></div></footer>}
