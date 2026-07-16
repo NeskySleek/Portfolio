@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Download } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown, Download, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "./theme-provider";
 
@@ -21,6 +22,8 @@ export function Header() {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const reduced = useReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -31,13 +34,39 @@ export function Header() {
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
+  useEffect(() => setMobileOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", close);
+    };
+  }, [mobileOpen]);
+
   const active = (destination: "home" | "playground" | "about") => {
     if (destination === "home") return pathname === "/";
     if (destination === "playground") return pathname === "/playground";
     return pathname === "/about";
   };
 
+  const mobileLinks = [
+    ["Design Playground", "/playground"],
+    ["My Projects", "/#projects"],
+    ["Download CV", "mailto:newman.ogbo.s@gmail.com?subject=CV request"],
+    ["About Me", "/about"],
+  ] as const;
+
   return <header className="site-header">
+    <button className="mobile-menu-toggle" type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(value => !value)}>
+      {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+    </button>
     <Link href="/" className="site-wordmark" aria-current={active("home") ? "page" : undefined}>Newman</Link>
     <div className="header-actions">
     <nav aria-label="Primary navigation">
@@ -60,5 +89,14 @@ export function Header() {
       </div>}
     </div>
     </div>
+    <AnimatePresence>
+      {mobileOpen && <motion.div id="mobile-navigation" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .28 }}>
+        <motion.nav aria-label="Mobile navigation" initial="closed" animate="open" exit="closed" variants={{ open: { transition: { staggerChildren: reduced ? 0 : .07, delayChildren: reduced ? 0 : .1 } }, closed: { transition: { staggerChildren: reduced ? 0 : .035, staggerDirection: -1 } } }}>
+          {mobileLinks.map(([label, href]) => <motion.div key={label} variants={{ closed: { opacity: 0, y: reduced ? 0 : 24 }, open: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : .5, ease: [.16, 1, .3, 1] } } }}>
+            {href.startsWith("mailto:") ? <a href={href} onClick={() => setMobileOpen(false)}>{label}<Download aria-hidden="true" /></a> : <Link href={href} onClick={() => setMobileOpen(false)}>{label}</Link>}
+          </motion.div>)}
+        </motion.nav>
+      </motion.div>}
+    </AnimatePresence>
   </header>;
 }

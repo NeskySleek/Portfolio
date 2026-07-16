@@ -1,4 +1,4 @@
-export type CaseStudyImage = { src: string; alt: string; caption: string; group: "marketplace" | "ownership" };
+export type CaseStudyImage = { src: string; alt: string; caption: string; group: "marketplace" | "ownership"; description?: string; featured?: boolean };
 
 export type Project = {
   slug: string;
@@ -73,17 +73,17 @@ export const projects: Project[] = [
       ],
       images: [
         { src: "/images/case-studies/lipaworld/marketplace-overview.png", alt: "Lipaworld marketplace web app overview", caption: "Marketplace overview", group: "marketplace" },
-        { src: "/images/case-studies/lipaworld/shop-before-signup.jpg", alt: "Lipaworld marketplace shop before sign-up", caption: "Shop — before sign-up", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/shop-before-signup.jpg", alt: "Lipaworld marketplace shop before sign-up", caption: "Shop (Before Sign-up)", group: "marketplace", featured: true, description: "The marketplace introduces Lipaworld through familiar categories and services, allowing users to understand its value before creating an account. This reduces friction and builds trust early in the experience." },
         { src: "/images/case-studies/lipaworld/geo-market.jpg", alt: "Lipaworld geo-market selection", caption: "Geo-market selection", group: "marketplace" },
-        { src: "/images/case-studies/lipaworld/shop-after-signup.jpg", alt: "Lipaworld marketplace after sign-up", caption: "Shop — after sign-up", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/shop-after-signup.jpg", alt: "Lipaworld marketplace after sign-up", caption: "Shop (After Sign-up)", group: "marketplace", featured: true, description: "After sign-up, the marketplace retains its structure while subtly personalizing the experience. This continuity reinforces familiarity while signaling progression and trust." },
         { src: "/images/case-studies/lipaworld/categories.jpg", alt: "Lipaworld marketplace categories", caption: "Categories view", group: "marketplace" },
         { src: "/images/case-studies/lipaworld/search.gif", alt: "Searching for services in Lipaworld", caption: "Search", group: "marketplace" },
-        { src: "/images/case-studies/lipaworld/voucher.jpg", alt: "Lipaworld voucher preview and full view", caption: "Voucher preview to full view", group: "marketplace" },
-        { src: "/images/case-studies/lipaworld/profile.jpg", alt: "Lipaworld profile overview", caption: "Profile overview", group: "ownership" },
-        { src: "/images/case-studies/lipaworld/account-information.jpg", alt: "Lipaworld account information", caption: "Account information", group: "ownership" },
-        { src: "/images/case-studies/lipaworld/balance.jpg", alt: "Lipaworld account balance", caption: "Account balance", group: "ownership" },
+        { src: "/images/case-studies/lipaworld/voucher.jpg", alt: "Lipaworld voucher preview and full view", caption: "Voucher Preview → Full View", group: "marketplace", featured: true, description: "The voucher preview presents essential information upfront, while the full view expands on details such as value, usage, and validity. This layered approach supports confident decision-making without overwhelming the user." },
+        { src: "/images/case-studies/lipaworld/profile.jpg", alt: "Lipaworld profile overview", caption: "Profile Overview", group: "ownership", featured: true, description: "The profile serves as a central hub for managing personal information, activity, and value within Lipaworld, marking the transition from transaction to ownership." },
+        { src: "/images/case-studies/lipaworld/account-information.jpg", alt: "Lipaworld account information", caption: "Account Information", group: "ownership", featured: true, description: "Account details are presented clearly and unobtrusively, allowing users to manage their identity and preferences without distraction." },
+        { src: "/images/case-studies/lipaworld/balance.jpg", alt: "Lipaworld account balance", caption: "Account Balance", group: "ownership", featured: true, description: "The balance view emphasizes clarity and trust, providing users with a simple understanding of their available value." },
         { src: "/images/case-studies/lipaworld/recipients.jpg", alt: "Lipaworld saved recipients", caption: "Lipaworld and saved recipients", group: "ownership" },
-        { src: "/images/case-studies/lipaworld/rewards.jpg", alt: "Lipaworld rewards", caption: "Rewards", group: "ownership" },
+        { src: "/images/case-studies/lipaworld/rewards.jpg", alt: "Lipaworld rewards", caption: "Rewards", group: "ownership", featured: true, description: "The rewards section reinforces long-term engagement by highlighting benefits earned through continued use of the platform." },
         { src: "/images/case-studies/lipaworld/vouchers.png", alt: "Owned vouchers in Lipaworld", caption: "My vouchers", group: "ownership" }
       ]
     }

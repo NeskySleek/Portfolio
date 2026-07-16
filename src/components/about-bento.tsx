@@ -2,7 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Boxes, Component, FileText, Frame, LayoutGrid, PenTool } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const roles = [
   ["2025 – Present", "Product Designer", "Meetro", null, "A community-driven platform for discovering events and forming real-life connections."],
@@ -28,9 +28,11 @@ function CharacterReveal({ text, visible, reduced, active }: { text: string; vis
 
 export function AboutBento({ variant = "home" }: { variant?: "home" | "sidebar" }) {
   const ref = useRef<HTMLElement>(null);
+  const tickerRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const visible = useInView(ref, { amount: 0.24, margin: "-6% 0px -10% 0px" });
   const [activeCard, setActiveCard] = useState<BentoCardName | null>(null);
+  const [centeredTool, setCenteredTool] = useState("Figma");
   const [replay, setReplay] = useState<Record<BentoCardName, number>>({ stack: 0, summary: 0, work: 0, outside: 0 });
   const enterCard = (name: BentoCardName) => {
     setActiveCard(name);
@@ -43,10 +45,33 @@ export function AboutBento({ variant = "home" }: { variant?: "home" | "sidebar" 
     transition: { duration: reduced ? 0 : 0.64, delay: reduced || !visible ? 0 : index * 0.1, ease: [0.16, 1, 0.3, 1] as const },
   });
 
+  useEffect(() => {
+    if (!visible) return;
+    const updateCenteredTool = () => {
+      const ticker = tickerRef.current;
+      if (!ticker) return;
+      const center = ticker.getBoundingClientRect().left + ticker.clientWidth / 2;
+      const items = [...ticker.querySelectorAll<HTMLElement>("[data-tool]")];
+      const closest = items.reduce<HTMLElement | null>((best, item) => {
+        if (!best) return item;
+        const itemCenter = item.getBoundingClientRect().left + item.offsetWidth / 2;
+        const bestCenter = best.getBoundingClientRect().left + best.offsetWidth / 2;
+        return Math.abs(itemCenter - center) < Math.abs(bestCenter - center) ? item : best;
+      }, null);
+      if (closest?.dataset.tool) setCenteredTool(closest.dataset.tool);
+    };
+    updateCenteredTool();
+    const timer = window.setInterval(updateCenteredTool, 120);
+    return () => window.clearInterval(timer);
+  }, [visible]);
+
   const stackCard = <motion.article key={`${variant}-stack`} className="about-bento-card about-stack" {...card(0)} onHoverStart={() => enterCard("stack")} onHoverEnd={() => setActiveCard(null)}>
       <h2>My stacks</h2>
       <div className="about-tool-ticker" aria-label="Design tools">
-        <div className="about-tool-list" key={`stack-${replay.stack}`}>{[...tools, ...tools].map(([Icon, label], index) => <span key={`${label}-${index}`} aria-label={index < tools.length ? label : undefined} aria-hidden={index >= tools.length}><Icon aria-hidden="true" /><b>{label}</b></span>)}</div>
+        <div className="about-tool-viewport" ref={tickerRef}>
+          <div className="about-tool-list" key={`stack-${replay.stack}`}>{[...tools, ...tools].map(([Icon, label], index) => <span key={`${label}-${index}`} data-tool={label} aria-label={index < tools.length ? label : undefined} aria-hidden={index >= tools.length}><Icon aria-hidden="true" /><b>{label}</b></span>)}</div>
+        </div>
+        <span className="about-tool-current" aria-live="polite">{centeredTool}</span>
       </div>
     </motion.article>;
 

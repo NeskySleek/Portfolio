@@ -92,6 +92,8 @@ html{scroll-snap-type:none;scroll-behavior:smooth}.figma-home>.scroll-section{sc
 /* Case-study content and shared theme surfaces */
 main{background:var(--bg);color:var(--text);transition:background .3s,color .3s}.figma-home{background:var(--figma-bg);color:var(--figma-text)}.case-study{--surface:var(--figma-surface);--text:var(--figma-text);--muted:var(--figma-muted);--border:var(--figma-border);background:var(--figma-bg);color:var(--figma-text)}.case-overview{max-width:850px;margin:0 auto 150px;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 0}.case-overview .eyebrow{grid-column:1/-1}.case-overview div{display:flex;flex-direction:column;gap:8px}.case-overview span{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.case-overview strong{font-size:14px;line-height:1.5}.case-goals{list-style:none;margin:70px 0 0 16%;padding:0;border-top:1px solid var(--border)}.case-goals li{padding:18px 0;border-bottom:1px solid var(--border);font-size:16px}.decision-list{margin-top:80px;border-top:1px solid var(--border)}.decision-list article{display:grid;grid-template-columns:64px 1fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--border)}.decision-list article>span{font-size:10px;color:var(--muted)}.decision-list h3{font-size:clamp(24px,3vw,40px);letter-spacing:-.03em;margin:0 0 12px}.decision-list p{max-width:680px;line-height:1.65;color:var(--muted);margin:0}.metric-block p{max-width:260px;line-height:1.4}
 @media(max-width:800px){.case-overview{grid-template-columns:1fr;margin-bottom:90px}.case-overview .eyebrow{grid-column:auto}.case-goals{margin-left:0}.decision-list{margin-top:50px}.decision-list article{grid-template-columns:36px 1fr;gap:12px}}
+.case-screen-list{display:flex;flex-direction:column;gap:64px;margin-top:80px}.case-screen-list figure{margin:0}.case-screen-media{position:relative;aspect-ratio:284/171;overflow:hidden;background:var(--figma-surface)}.case-screen-media img{display:block;width:100%;height:100%;object-fit:cover}.case-screen-list figcaption{display:flex;flex-direction:column;gap:8px;padding-top:10px}.case-screen-list figcaption strong{font-size:16px;line-height:1.35}.case-screen-list figcaption em{font-size:16px;line-height:1.5;font-weight:500;font-style:italic;color:var(--muted);max-width:760px}
+@media(max-width:800px){.case-screen-list{gap:44px;margin-top:56px}.case-screen-media{width:calc(100% + 36px);margin-left:-18px}.case-screen-list figcaption strong,.case-screen-list figcaption em{font-size:14px}}
 .case-cover{width:100%;background:var(--surface);overflow:hidden}.case-cover img{display:block;width:100%;height:auto}.image-group-title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:100px 0 12px;color:var(--muted)}.case-carousel{width:100%}.case-carousel-toolbar{height:42px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.1em}.case-carousel-toolbar>div{display:flex;gap:6px}.case-carousel-toolbar button{width:34px;height:34px;border:0;border-radius:50%;background:var(--figma-surface);color:var(--figma-text);display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}.case-carousel-toolbar button:hover:not(:disabled){background:var(--figma-text);color:var(--figma-bg)}.case-carousel-toolbar button:disabled{opacity:.28}.case-carousel-toolbar svg{width:14px}.case-image-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}.case-image-rail::-webkit-scrollbar{display:none}.case-image-rail figure{margin:0;min-width:calc(82% - 10px);scroll-snap-align:start}.case-image-rail figure>div{aspect-ratio:1.628/1;background:var(--surface);overflow:hidden;border:0}.case-image-rail img{display:block;width:100%;height:100%;object-fit:cover}.case-image-rail figcaption{padding-top:10px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 @media(max-width:800px){.case-cover{width:calc(100% + 36px);margin-left:-18px}.image-group-title{margin-top:70px}.case-image-rail{width:calc(100% + 18px);padding-right:18px}.case-image-rail figure{min-width:88%}}
 
@@ -246,3 +248,130 @@ body:has(.playground-page){overflow:hidden;background:var(--figma-bg)}body:has(.
 .header-actions .f-theme i{width:20px;height:20px}
 .header-actions .theme-options{font-size:11px}
 @media(max-width:800px){.site-header{padding:0 16px}.site-wordmark{padding:8px}.header-actions{margin-left:auto}.header-actions nav{position:fixed}.header-actions .theme-menu{display:block}}
+
+/* Figma mobile navigation and responsive editorial layout */
+.mobile-menu-toggle,.mobile-menu{display:none}
+.footer-socials{display:flex;align-items:center;gap:12px}
+@media(max-width:800px){
+  .site-header{height:72px;padding:16px;background:var(--figma-bg);display:grid;grid-template-columns:42px 1fr 42px;align-items:center;pointer-events:auto}
+  .site-header:before{display:none}
+  .mobile-menu-toggle{display:grid;place-items:center;width:32px;height:40px;padding:8px 4px;border:0;border-radius:32px;background:transparent;color:var(--figma-text);position:relative;z-index:3;cursor:pointer}
+  .mobile-menu-toggle svg{width:16px;height:16px}
+  .site-wordmark{justify-self:center;padding:8px 16px;font-size:12px;font-weight:800;position:relative;z-index:3}
+  .header-actions{justify-self:end;margin:0;position:relative;z-index:3}
+  .header-actions>nav{display:none!important;position:static!important}
+  .header-actions .f-theme{width:42px;justify-content:center;padding:2px 4px 2px 2px}
+  .header-actions .f-theme i{flex:none}
+  .theme-options{right:0;top:34px}
+  .mobile-menu{display:flex;position:fixed;z-index:2;inset:72px 0 0;background:var(--figma-bg);color:var(--figma-text);padding:16px;align-items:center;overflow-y:auto;pointer-events:auto}
+  .mobile-menu nav{display:flex!important;position:static!important;flex:1;flex-direction:column;gap:16px;background:transparent;color:inherit;padding:0;border-radius:0}
+  .mobile-menu nav>div{width:100%}
+  .mobile-menu nav a{display:flex!important;width:100%;align-items:center;justify-content:space-between;padding:8px 0!important;border-radius:0!important;color:var(--figma-text)!important;font-size:24px!important;font-weight:700;line-height:1.05;text-transform:uppercase}
+  .mobile-menu nav a:after{display:none}
+  .mobile-menu nav svg{width:22px;height:22px}
+
+  .about-bento{display:flex;flex-direction:column;gap:16px;padding:80px 16px;background:var(--figma-bg)}
+  .about-bento-card{width:100%;min-height:0;padding:32px;align-items:center;border-radius:16px;overflow:hidden}
+  .about-work{order:1}.about-stack{order:2}.about-summary{order:3}.about-outside{order:4}
+  .about-bento-card h2{margin-bottom:16px;text-align:center}
+  .about-role-list{width:100%;gap:10px}
+  .about-role-list>div{grid-template-columns:1fr auto;gap:8px 12px}
+  .about-role-list time{grid-column:1/-1}
+  .about-role-list strong{grid-column:1;text-align:left}
+  .about-role-list .company-popover-wrap{grid-column:2}
+  .about-tool-ticker{width:calc(100% + 64px);min-height:77px;margin-inline:-32px;display:flex;align-items:center}
+  .about-tool-list{height:77px;flex-wrap:nowrap;align-items:center;justify-content:flex-start;margin:0;gap:24px}
+  .about-tool-list span{flex:0 0 32px}
+  .about-summary p,.about-outside p{text-align:left;width:100%;line-height:2}
+  .about-summary>a,.about-work>a{align-self:center}
+
+  .footer{height:auto;min-height:0;padding:80px 16px;gap:64px;align-items:stretch;justify-content:flex-start}
+  .f-footer-top{flex-direction:column;align-items:stretch;gap:32px}
+  .footer-social-label{display:none}
+  .footer-socials{width:100%;justify-content:space-between}
+  .footer-socials a{display:grid;place-items:center;width:32px;height:32px}
+  .f-footer-top nav{display:flex;margin:0;flex-direction:column;gap:0;align-items:stretch}
+  .f-footer-top nav a{padding:12px 16px;text-align:center;font-size:12px;color:#8d8d8d}
+  .f-footer-top nav a:first-child{color:#fdfdfd}
+  .f-footer-top nav a:after{bottom:7px}
+  .f-email{flex-direction:column;align-items:flex-start;gap:48px;color:#fdfdfd}
+  .f-email strong{max-width:100%;font-size:clamp(56px,20vw,96px);line-height:.83;letter-spacing:-.065em;overflow-wrap:anywhere;word-break:normal}
+  .f-email button{width:174px;height:44px;justify-content:center;padding:10px 16px}
+  .f-footer-bottom{align-items:flex-end;gap:18px;font-size:10px}
+  .f-footer-bottom span{flex:1}.f-footer-bottom span:last-child{text-align:right}
+  .f-footer-bottom b{color:#fdfdfd;font-weight:500}
+}
+@media(max-width:380px){
+  .mobile-menu nav a{font-size:21px!important}
+  .about-bento-card{padding-inline:24px}
+  .f-email strong{font-size:19vw}
+}
+@media(prefers-reduced-motion:reduce){.mobile-menu *{transition:none!important}}
+
+/* Mobile interaction stability and clearer bento grouping */
+.about-tool-viewport{width:100%;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.about-tool-current{display:block;min-height:16px;margin-top:2px;color:var(--figma-text);font:600 10px/1.4 var(--font-sans);letter-spacing:.08em;text-align:center;text-transform:uppercase}
+/* The carousel window is already its own moving surface. Applying the generic
+   section translate to it as well caused Chrome to re-composite the full-width
+   rail while scrolling, which presented as a width jump at narrow sizes. */
+.figma-home>.f-projects>*{transform:none!important;will-change:opacity}
+.figma-home>.f-projects .carousel-window{max-width:100%;overflow:hidden;contain:layout paint}
+.figma-home>.f-projects .f-project-rail{min-width:0}
+.figma-home>.f-projects .f-project-rail article{box-sizing:border-box;min-width:0}
+.figma-home>.f-projects .project-image{contain:layout paint}
+/* Keep phones, tablets, and narrow desktop windows in one layout mode. The
+   former 800/801px switch collapsed the section and changed every card's
+   dimensions in a single frame, which looked like a hover/scroll jump. */
+@media(max-width:1100px){
+  .figma-home>.f-projects{height:auto!important;padding:90px max(18px,5vw)!important;overflow-x:clip}
+  .figma-home>.f-projects .project-heading{width:min(760px,100%);margin:0 auto 24px;padding:0}
+  .figma-home>.f-projects .carousel-meta{display:none}
+  .figma-home>.f-projects .carousel-window{width:100%;max-width:100%;margin:0;overflow:clip}
+  .figma-home>.f-projects .f-project-rail{display:grid;width:min(760px,100%);max-width:100%;margin-inline:auto;padding:0;gap:54px;overflow:visible;scroll-snap-type:none;scroll-padding:0;mask-image:none;-webkit-mask-image:none}
+  .figma-home>.f-projects .f-project-rail article,
+  .figma-home>.f-projects .f-project-rail article[data-active="true"],
+  .figma-home>.f-projects .f-project-rail article:hover,
+  .figma-home>.f-projects .f-project-rail article[data-active="true"]:hover{width:100%;max-width:100%;padding:0;opacity:1;transform:none!important;transition:none!important;cursor:default!important}
+  .figma-home>.f-projects .project-image{width:100%;height:auto;aspect-ratio:508/306}
+  .figma-home>.f-projects .project-image img{width:100%;height:100%;object-fit:cover;transform:none!important;filter:none!important;transition:none!important}
+  .figma-home>.f-projects .project-image>span,.figma-home>.f-projects .project-card-cursor{display:none!important}
+}
+@media(max-width:800px){
+  .figma-home>.f-projects{overflow-x:clip}
+  .figma-home>.f-projects .carousel-window{width:100%;max-width:100%;overflow:clip}
+  .figma-home>.f-projects .f-project-rail{width:100%;max-width:100%;overflow:visible}
+  .f-project-rail article,
+  .f-project-rail article:hover,
+  .f-project-rail article[data-active="true"],
+  .f-project-rail article[data-active="true"]:hover{transform:none!important;transition:none!important;opacity:1!important;cursor:default!important}
+  .f-project-rail article:hover .project-image img,
+  .f-project-rail article:hover .project-parallax,
+  .project-image:hover img{transform:none!important;filter:none!important}
+  .project-card-cursor{display:none!important}
+  .project-image,.project-parallax,.project-image img{will-change:auto!important}
+  .project-actions a:hover,.project-actions a:focus-visible{transform:none}
+  .figma-home>.f-projects>*{opacity:1!important;transform:none!important;transition:none!important;will-change:auto!important}
+  .figma-home>.f-projects .carousel-window,.figma-home>.f-projects .f-project-rail{contain:none;transform:none!important}
+  .figma-home>.f-projects .project-image{aspect-ratio:508/306;height:auto;overflow:hidden}
+  .figma-home>.f-projects .project-image img{width:100%;height:100%;object-fit:cover}
+
+  .about-stack{overflow:visible}
+  .about-tool-ticker{width:calc(100% + 64px);margin-inline:-32px;overflow:visible;mask-image:none;-webkit-mask-image:none;flex-direction:column;justify-content:center;gap:3px}
+  .about-tool-viewport{height:77px;display:flex;align-items:center}
+  .about-tool-list{height:77px;min-height:77px;padding-block:12px}
+  .about-tool-list b{display:none}
+
+  .about-role-list{display:flex;gap:18px}
+  .about-role-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding-bottom:18px;border-bottom:1px solid color-mix(in srgb,var(--figma-border) 60%,transparent)}
+  .about-role-list>div:last-child{padding-bottom:0;border-bottom:0}
+  .about-role-list time{grid-column:1/-1;font-size:13px;line-height:1.2}
+  .about-role-list strong{grid-column:1;font-size:12px;line-height:1.35}
+  .about-role-list .company-popover-wrap{grid-column:2;align-self:start}
+  .about-work>a,.about-summary>a{min-height:48px;margin-top:26px;padding:12px 18px;border:0;border-radius:32px;justify-content:center;font-size:12px;line-height:1}
+  .about-work>a svg,.about-summary>a svg{width:16px;height:16px}
+
+  .figma-home>.f-gallery{height:360px!important;min-height:0!important;padding:24px 0}
+  .f-gallery-track{gap:12px}
+  .gallery-item,.gallery-item:hover,.gallery-item:nth-child(even):hover{transform:none!important;margin:0!important;filter:none!important}
+  .gallery-item.size-1{width:156px;height:205px}.gallery-item.size-2{width:140px;height:190px}.gallery-item.size-3{width:180px;height:245px}.gallery-item.size-4{width:160px;height:205px}.gallery-item.size-5{width:128px;height:175px}.gallery-item.size-6{width:154px;height:190px}
+}

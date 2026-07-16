@@ -14,8 +14,8 @@ const work = [
 
 type WorkItem = (typeof work)[number];
 
-function ProjectSlide({item,index,active,onOpen,onCursor,onCursorLeave}:{item:WorkItem;index:number;active:boolean;onOpen:()=>void;onCursor:(x:number,y:number,locked:boolean)=>void;onCursorLeave:()=>void}){
-  return <article data-active={active} data-available={item.caseStudyAvailable} aria-current={active?"true":undefined} role={item.caseStudyAvailable?"link":undefined} tabIndex={item.caseStudyAvailable?0:-1} onClick={()=>item.caseStudyAvailable&&onOpen()} onKeyDown={event=>{if(item.caseStudyAvailable&&(event.key==="Enter"||event.key===" ")){event.preventDefault();onOpen()}}} onPointerEnter={event=>onCursor(event.clientX,event.clientY,!item.caseStudyAvailable)} onPointerMove={event=>{if((event.target as HTMLElement).closest(".project-actions")){onCursorLeave();return}onCursor(event.clientX,event.clientY,!item.caseStudyAvailable)}} onPointerLeave={onCursorLeave}>
+function ProjectSlide({item,index,active,cursorEnabled,onOpen,onCursor,onCursorLeave}:{item:WorkItem;index:number;active:boolean;cursorEnabled:boolean;onOpen:()=>void;onCursor:(x:number,y:number,locked:boolean)=>void;onCursorLeave:()=>void}){
+  return <article data-active={active} data-available={item.caseStudyAvailable} aria-current={active?"true":undefined} role={item.caseStudyAvailable?"link":undefined} tabIndex={item.caseStudyAvailable?0:-1} onClick={()=>item.caseStudyAvailable&&onOpen()} onKeyDown={event=>{if(item.caseStudyAvailable&&(event.key==="Enter"||event.key===" ")){event.preventDefault();onOpen()}}} onPointerEnter={event=>cursorEnabled&&onCursor(event.clientX,event.clientY,!item.caseStudyAvailable)} onPointerMove={event=>{if(!cursorEnabled)return;if((event.target as HTMLElement).closest(".project-actions")){onCursorLeave();return}onCursor(event.clientX,event.clientY,!item.caseStudyAvailable)}} onPointerLeave={()=>cursorEnabled&&onCursorLeave()}>
     <div className="project-image"><Image src={item.image} alt={item.title} width={508} height={306}/><span>0{index+1}</span></div>
     <h3>{item.title}</h3><div className="project-actions" onPointerEnter={onCursorLeave}>
       {item.liveUrl?<a href={item.liveUrl} target="_blank" rel="noreferrer" onClick={event=>event.stopPropagation()}><LinkIcon/> View live link</a>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Live link unavailable</span>}
@@ -30,6 +30,7 @@ export function ProjectCarousel({currentSlug,variant="home"}:{currentSlug?:strin
   const router=useRouter();
   const rail = useRef<HTMLDivElement>(null);
   const [active,setActive] = useState(0);
+  const [cursorEnabled,setCursorEnabled] = useState(false);
   const [cursor,setCursor] = useState({visible:false,x:0,y:0,locked:false});
   useEffect(()=>{
     const hide=()=>setCursor(current=>current.visible?{...current,visible:false}:current);
@@ -39,6 +40,13 @@ export function ProjectCarousel({currentSlug,variant="home"}:{currentSlug?:strin
     window.addEventListener("scroll",hide,{passive:true});
     window.addEventListener("blur",hide);
     return()=>{window.removeEventListener("pointermove",check);window.removeEventListener("pointercancel",hide);window.removeEventListener("scroll",hide);window.removeEventListener("blur",hide)};
+  },[]);
+  useEffect(()=>{
+    const query=window.matchMedia("(min-width: 1101px) and (hover: hover) and (pointer: fine)");
+    const sync=()=>{setCursorEnabled(query.matches);if(!query.matches)setCursor(current=>({...current,visible:false}))};
+    sync();
+    query.addEventListener("change",sync);
+    return()=>query.removeEventListener("change",sync);
   },[]);
   const scrollTo = (index:number) => {
     const next=Math.max(0,Math.min(items.length-1,index));
@@ -58,7 +66,7 @@ export function ProjectCarousel({currentSlug,variant="home"}:{currentSlug?:strin
   };
   return <section className={`f-projects ${variant==="related"?"case-projects":""}`} id={variant==="home"?"projects":undefined}>
     <div className="project-heading"><h2>{variant==="related"?"Explore more projects":"My Projects"}</h2><div className="carousel-meta"><span>0{active+1} / 0{items.length}</span><div className="carousel-controls"><button onClick={()=>move(-1)} disabled={active===0} aria-label="Previous projects"><ArrowLeft/></button><button onClick={()=>move(1)} disabled={active===items.length-1} aria-label="Next projects"><ArrowRight/></button></div></div></div>
-    <div className="carousel-window"><div className="f-project-rail" ref={rail} onScroll={syncActive}>{items.map((item,index)=><ProjectSlide item={item} index={index} active={active===index} onOpen={()=>router.push(`/work/${item.slug}`)} onCursor={(x,y,locked)=>setCursor({visible:true,x,y,locked})} onCursorLeave={()=>setCursor(current=>({...current,visible:false}))} key={item.title}/>)}</div></div>
+    <div className="carousel-window"><div className="f-project-rail" ref={rail} onScroll={cursorEnabled?syncActive:undefined}>{items.map((item,index)=><ProjectSlide item={item} index={index} active={active===index} cursorEnabled={cursorEnabled} onOpen={()=>router.push(`/work/${item.slug}`)} onCursor={(x,y,locked)=>setCursor({visible:true,x,y,locked})} onCursorLeave={()=>setCursor(current=>({...current,visible:false}))} key={item.title}/>)}</div></div>
     <div className={`project-card-cursor${cursor.visible?" is-visible":""}${cursor.locked?" is-locked":""}`} style={{left:cursor.x,top:cursor.y}} aria-hidden="true">{cursor.locked?<><Lock/> Locked</>:"View case study"}</div>
   </section>;
 }
