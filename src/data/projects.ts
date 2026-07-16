@@ -1,3 +1,5 @@
+export type CaseStudyImage = { src: string; alt: string; caption: string; group: "marketplace" | "ownership" };
+
 export type Project = {
   slug: string;
   number: string;
@@ -15,26 +17,76 @@ export type Project = {
   insight: string;
   solution: string;
   learnings: string;
+  caseStudy?: {
+    scope: string;
+    tools: string;
+    platform: string;
+    goals: string[];
+    exploration: string;
+    decisions: Array<{ title: string; body: string }>;
+    images: CaseStudyImage[];
+  };
 };
 
 export const projects: Project[] = [
   {
     slug: "open-circles",
     number: "01",
-    title: "Open Circles",
-    kicker: "Community / Social Product",
-    summary: "Turning scattered interest groups into small, trusted circles people return to.",
-    year: "2026",
-    role: "Lead Product Designer",
-    timeline: "14 weeks",
-    impact: "+42% meaningful replies",
-    metric: "2.4×",
-    tags: ["Product strategy", "Research", "Interaction"],
-    color: "#ff5a36",
-    problem: "Large community feeds created noise, not belonging. New members struggled to find the few people and conversations that actually mattered.",
-    insight: "Belonging grew from repeated, small-group interactions—not from bigger audiences or more content.",
-    solution: "A circle-first model that matches people around intent, then uses lightweight rituals and contextual prompts to keep conversation alive.",
-    learnings: "Designing for healthy communities means optimizing for trust and return quality—not raw session time."
+    title: "Defining Lipaworld Marketplace Web App",
+    kicker: "Case Study / Web App / E-Commerce",
+    summary: "Evolving Lipaworld into a marketplace-first product where familiar services lead and the financial layer works quietly in the background.",
+    year: "2025",
+    role: "Product & Visual Designer",
+    timeline: "Feb — April 2025",
+    impact: "A scalable marketplace-first foundation",
+    metric: "MVP",
+    tags: ["Product strategy", "UX/UI", "Branding"],
+    color: "#2fbeae",
+    problem: "Most cross-border and digital payment platforms expose users to complex financial concepts, demand trust before showing immediate value, and focus on wallets instead of outcomes. Lipaworld's users wanted utility, clarity, and confidence—not another product that felt technical or overwhelming.",
+    insight: "How might we design a marketplace experience that feels familiar and useful, while abstracting away financial complexity?",
+    solution: "A category-first marketplace built around familiar actions: browsing services, choosing what is needed, and completing a transaction. Accounts, balances, and the underlying financial system appear progressively, only when they add value.",
+    learnings: "Clarity beats flexibility at the MVP stage. Leading with useful outcomes made the product easier to understand, created trust earlier, and established a structure that can grow across markets and service categories.",
+    caseStudy: {
+      scope: "Product Strategy · UX/UI · Branding",
+      tools: "Figma",
+      platform: "Web App",
+      goals: [
+        "Make the marketplace the primary entry point",
+        "Allow users to quickly find and purchase services",
+        "Build trust through clarity and structure",
+        "Design a system that can scale across many categories"
+      ],
+      exploration: "Early exploration focused on mental models. A wallet-first navigation was discarded because it surfaced complexity too early, while a mixed dashboard became too noisy. The chosen category-first approach organizes the experience around actions people already understand: browsing, selecting a service, and completing a transaction.",
+      decisions: [
+        {
+          title: "Make value immediately visible",
+          body: "The marketplace communicates value before commitment. People can explore familiar categories and services before creating an account; first-time users select a market so availability and pricing stay relevant; after sign-up, the same structure is retained and subtly personalized."
+        },
+        {
+          title: "Support browsing and direct intent",
+          body: "Recognizable categories reduce cognitive load and create a structure that can grow with new services. Search complements this browsing-first model for people who already know what they need, while layered voucher previews reveal essential information before expanding into full details."
+        },
+        {
+          title: "Create ownership beyond the transaction",
+          body: "The profile becomes a clear hub for account information, balance, saved recipients, rewards, and owned vouchers. This shifts Lipaworld from a one-off transaction tool into a platform users can confidently return to."
+        }
+      ],
+      images: [
+        { src: "/images/case-studies/lipaworld/marketplace-overview.png", alt: "Lipaworld marketplace web app overview", caption: "Marketplace overview", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/shop-before-signup.jpg", alt: "Lipaworld marketplace shop before sign-up", caption: "Shop — before sign-up", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/geo-market.jpg", alt: "Lipaworld geo-market selection", caption: "Geo-market selection", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/shop-after-signup.jpg", alt: "Lipaworld marketplace after sign-up", caption: "Shop — after sign-up", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/categories.jpg", alt: "Lipaworld marketplace categories", caption: "Categories view", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/search.gif", alt: "Searching for services in Lipaworld", caption: "Search", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/voucher.jpg", alt: "Lipaworld voucher preview and full view", caption: "Voucher preview to full view", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld/profile.jpg", alt: "Lipaworld profile overview", caption: "Profile overview", group: "ownership" },
+        { src: "/images/case-studies/lipaworld/account-information.jpg", alt: "Lipaworld account information", caption: "Account information", group: "ownership" },
+        { src: "/images/case-studies/lipaworld/balance.jpg", alt: "Lipaworld account balance", caption: "Account balance", group: "ownership" },
+        { src: "/images/case-studies/lipaworld/recipients.jpg", alt: "Lipaworld saved recipients", caption: "Lipaworld and saved recipients", group: "ownership" },
+        { src: "/images/case-studies/lipaworld/rewards.jpg", alt: "Lipaworld rewards", caption: "Rewards", group: "ownership" },
+        { src: "/images/case-studies/lipaworld/vouchers.png", alt: "Owned vouchers in Lipaworld", caption: "My vouchers", group: "ownership" }
+      ]
+    }
   },
   {
     slug: "ledgerly",
