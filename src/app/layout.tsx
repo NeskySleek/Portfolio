@@ -14,5 +14,5 @@ export const metadata: Metadata = { title: { default: "Newman Ogbo — Product D
 const themeScript = `(function(){try{var t=localStorage.getItem('portfolio-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html: themeScript}}/></head><body className={`${mono.variable} ${sans.variable}`}><ThemeProvider><SiteExperience/><Header/><main>{children}</main><Footer/></ThemeProvider></body></html>;
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html: themeScript}}/></head><body suppressHydrationWarning className={`${mono.variable} ${sans.variable}`}><ThemeProvider><SiteExperience/><Header/><main>{children}</main><Footer/></ThemeProvider></body></html>;
 }

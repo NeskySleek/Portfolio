@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/reveal";
 import { AboutPhotoTicker } from "@/components/about-photo-ticker";
-import { WorkExperience } from "@/components/work-experience";
+import { AboutBento } from "@/components/about-bento";
 
 export const metadata = {
   title: "About Me",
@@ -44,19 +44,10 @@ export default function AboutPage() {
           <p>Across these experiences, my approach to design has become grounded in systems thinking, clarity, and real-world application. I see design as both a strategic and expressive discipline—one that requires understanding context, users, and constraints, while leaving room for exploration and craft. As I continue to grow, I’m interested in deepening my practice through academic exploration and research-led thinking, while remaining closely connected to building products that people genuinely use.</p>
         </Reveal>
 
-        <Reveal className="about-prose-block about-outside-mobile">
-          <p className="about-kicker">Outside Design</p>
-          <p>When I’m not designing, you’ll often find me enjoying quality time with friends, either at the basketball court, hitting the gym or in a gaming session. Building meaningful relationships with people is something I value. It not only enriches my life but informs my design decisions.</p>
-        </Reveal>
       </div>
 
       <aside className="about-sidebar">
-        <Reveal><WorkExperience /></Reveal>
-
-        <Reveal className="about-prose-block about-outside-desktop">
-          <p className="about-kicker">Outside Design</p>
-          <p>When I’m not designing, you’ll often find me enjoying quality time with friends, either at the basketball court, hitting the gym or in a gaming session. Building meaningful relationships with people is something I value. It not only enriches my life but informs my design decisions.</p>
-        </Reveal>
+        <AboutBento key="about-page-stack" variant="sidebar" />
       </aside>
     </div>
   </article>;

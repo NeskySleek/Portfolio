@@ -10,7 +10,7 @@ const choices = [
   { name: "light", label: "Light", color: "#fff" },
   { name: "dark", label: "Dark", color: "#151513" },
   { name: "warm", label: "Warm", color: "#f1d8bb" },
-  { name: "electric", label: "Electric", color: "#dcff13" },
+  { name: "electric", label: "Coastal", color: "#dce8e5" },
   { name: "midnight", label: "Midnight", color: "#071c24" },
   { name: "moss", label: "Moss", color: "#dce3c4" },
   { name: "rose", label: "Rose", color: "#3a1420" },
@@ -38,9 +38,11 @@ export function Header() {
   };
 
   return <header className="site-header">
+    <Link href="/" className="site-wordmark" aria-current={active("home") ? "page" : undefined}>Newman</Link>
+    <div className="header-actions">
     <nav aria-label="Primary navigation">
-      <Link href="/" className={active("home") ? "active" : undefined} aria-current={active("home") ? "page" : undefined}>Home</Link>
       <Link href="/playground" className={active("playground") ? "active" : undefined} aria-current={active("playground") ? "page" : undefined}>Design Playground</Link>
+      <Link href="/#projects">My Projects</Link>
       <a href="mailto:newman.ogbo.s@gmail.com?subject=CV request">Download CV <Download /></a>
       <Link href="/about" className={active("about") ? "active" : undefined} aria-current={active("about") ? "page" : undefined}>About Me</Link>
     </nav>
@@ -56,6 +58,7 @@ export function Header() {
           <i style={{ background: choice.color }} />{choice.label}<span>{theme === choice.name ? "✓" : ""}</span>
         </button>)}
       </div>}
+    </div>
     </div>
   </header>;
 }

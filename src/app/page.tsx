@@ -1,8 +1,7 @@
 import { AnimatedHero } from "@/components/animated-hero";
-import { AnimatedAboutCopy } from "@/components/animated-about-copy";
+import { AboutBento } from "@/components/about-bento";
 import { GalleryTicker } from "@/components/gallery-ticker";
 import { ProjectCarousel } from "@/components/project-carousel";
-import { WorkExperience } from "@/components/work-experience";
 
 export default function Home() {
   return <div className="figma-home">
@@ -10,7 +9,7 @@ export default function Home() {
 
     <ProjectCarousel/>
 
-    <section className="f-about" id="about"><AnimatedAboutCopy/><WorkExperience/></section>
+    <AboutBento/>
 
     <GalleryTicker/>
   </div>;
