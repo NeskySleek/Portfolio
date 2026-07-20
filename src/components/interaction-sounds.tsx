@@ -1,6 +1,6 @@
 "use client";
 
-import { bind, setEnabled } from "cuelume";
+import { bind, play, setEnabled } from "cuelume";
 import { useEffect } from "react";
 
 export const SOUND_PREFERENCE_KEY = "portfolio-sound";
@@ -63,9 +63,32 @@ function decorateInteractions(root: ParentNode) {
 export function InteractionSounds() {
   useEffect(() => {
     const enabled = localStorage.getItem(SOUND_PREFERENCE_KEY) !== "off";
+    if (localStorage.getItem(SOUND_PREFERENCE_KEY) === null) {
+      localStorage.setItem(SOUND_PREFERENCE_KEY, "on");
+    }
     setEnabled(enabled);
     decorateInteractions(document);
     bind();
+
+    let unlocked = false;
+    const unlockAudio = (event: Event) => {
+      if (unlocked || !enabled) return;
+      unlocked = true;
+
+      const target = event.target instanceof Element ? event.target : null;
+      const interactionWillPlay = target?.closest(
+        "[data-cuelume-press],[data-cuelume-release],[data-cuelume-toggle]",
+      );
+      if (!interactionWillPlay) play("ready");
+
+      window.removeEventListener("pointerdown", unlockAudio, true);
+      window.removeEventListener("touchstart", unlockAudio, true);
+      window.removeEventListener("keydown", unlockAudio, true);
+    };
+
+    window.addEventListener("pointerdown", unlockAudio, true);
+    window.addEventListener("touchstart", unlockAudio, true);
+    window.addEventListener("keydown", unlockAudio, true);
 
     const observer = new MutationObserver(records => {
       records.forEach(record => record.addedNodes.forEach(node => {
@@ -73,7 +96,12 @@ export function InteractionSounds() {
       }));
     });
     observer.observe(document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pointerdown", unlockAudio, true);
+      window.removeEventListener("touchstart", unlockAudio, true);
+      window.removeEventListener("keydown", unlockAudio, true);
+    };
   }, []);
 
   return null;

@@ -11,23 +11,27 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const description = "Explore Newman Ogbo’s product and visual design portfolio—web and mobile experiences, scalable design systems, and products shaped from early concepts through launch.";
+const siteUrl = "https://www.newmanogbo.work";
+const previewImage = `${siteUrl}/og/portfolio-preview.png?v=2`;
 
 export const metadata: Metadata = {
   title: { default: "Newman Ogbo — Product Designer", template: "%s — Newman Ogbo" },
   description,
-  metadataBase: new URL("https://newmanogbo.work"),
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Newman Ogbo — Product & Visual Designer",
     description,
+    siteName: "Newman Ogbo Portfolio",
     type: "website",
-    url: "/",
-    images: [{ url: "/og/portfolio-preview.png", width: 1440, height: 1006, alt: "A preview of Newman Ogbo’s product and visual design portfolio" }]
+    url: siteUrl,
+    images: [{ url: previewImage, width: 1440, height: 1006, type: "image/png", alt: "A preview of Newman Ogbo’s product and visual design portfolio" }]
   },
   twitter: {
     card: "summary_large_image",
     title: "Newman Ogbo — Product & Visual Designer",
     description,
-    images: ["/og/portfolio-preview.png"]
+    images: [previewImage]
   }
 };
 
