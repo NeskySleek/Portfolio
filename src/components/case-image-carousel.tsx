@@ -26,7 +26,7 @@ export function CaseImageCarousel({ images }: { images: CaseStudyImage[] }) {
   };
 
   return <div className="case-carousel">
-    <div className="case-carousel-toolbar" aria-hidden="true"><span>{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span><div><button type="button" onClick={()=>move(-1)} disabled={active===0} aria-label="Previous image"><ArrowLeft/></button><button type="button" onClick={()=>move(1)} disabled={active===images.length-1} aria-label="Next image"><ArrowRight/></button></div></div>
+    <div className="case-carousel-toolbar"><span>{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span><div><button type="button" data-cuelume-release="page" onClick={()=>move(-1)} disabled={active===0} aria-label="Previous image"><ArrowLeft/></button><button type="button" data-cuelume-release="page" onClick={()=>move(1)} disabled={active===images.length-1} aria-label="Next image"><ArrowRight/></button></div></div>
     <div className="case-image-rail" ref={railRef} onScroll={syncActiveSlide}>{images.map(image=><figure key={image.src}>
       <div><Image src={image.src} alt={image.alt} width={1758} height={1080} sizes="(max-width: 800px) 88vw, 52vw" unoptimized={image.src.endsWith(".gif")}/></div>
       <figcaption>{image.caption}</figcaption>

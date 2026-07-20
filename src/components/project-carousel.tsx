@@ -9,13 +9,20 @@ import { useEffect, useRef, useState } from "react";
 const work = [
   { image: "/figma/project-web.png", title: "Defining Lipaworld Marketplace Web App", slug: "open-circles", caseStudyAvailable: true, liveUrl: null },
   { image: "/figma/project-mobile.png", title: "Building the Lipaworld Mobile App: Marketplace Wallet Integration", slug: "ledgerly", caseStudyAvailable: false, liveUrl: null },
-  { image: "/figma/project-web.png", title: "Scaling a Marketplace Across Web and Mobile", slug: "kinetic-care", caseStudyAvailable: false, liveUrl: null }
+  { image: "/figma/cuppidart-cover.png", title: "Cuppidart — Designing a Digital Love-Letter Experience", slug: "cuppidart", caseStudyAvailable: false, liveUrl: null }
 ];
 
 type WorkItem = (typeof work)[number];
 
 function ProjectSlide({item,index,active,cursorEnabled,onOpen,onCursor,onCursorLeave}:{item:WorkItem;index:number;active:boolean;cursorEnabled:boolean;onOpen:()=>void;onCursor:(x:number,y:number,locked:boolean)=>void;onCursorLeave:()=>void}){
-  return <article data-active={active} data-available={item.caseStudyAvailable} aria-current={active?"true":undefined} role={item.caseStudyAvailable?"link":undefined} tabIndex={item.caseStudyAvailable?0:-1} onClick={()=>item.caseStudyAvailable&&onOpen()} onKeyDown={event=>{if(item.caseStudyAvailable&&(event.key==="Enter"||event.key===" ")){event.preventDefault();onOpen()}}} onPointerEnter={event=>cursorEnabled&&onCursor(event.clientX,event.clientY,!item.caseStudyAvailable)} onPointerMove={event=>{if(!cursorEnabled)return;if((event.target as HTMLElement).closest(".project-actions")){onCursorLeave();return}onCursor(event.clientX,event.clientY,!item.caseStudyAvailable)}} onPointerLeave={()=>cursorEnabled&&onCursorLeave()}>
+  const updateCursor = (event: React.PointerEvent<HTMLElement>) => {
+    if (!cursorEnabled || (event.target as HTMLElement).closest(".project-actions")) {
+      onCursorLeave();
+      return;
+    }
+    onCursor(event.clientX,event.clientY,!item.caseStudyAvailable);
+  };
+  return <article data-active={active} data-available={item.caseStudyAvailable} data-cuelume-release={item.caseStudyAvailable?"page":undefined} aria-current={active?"true":undefined} role={item.caseStudyAvailable?"link":undefined} tabIndex={item.caseStudyAvailable?0:-1} onClick={()=>item.caseStudyAvailable&&onOpen()} onKeyDown={event=>{if(item.caseStudyAvailable&&(event.key==="Enter"||event.key===" ")){event.preventDefault();onOpen()}}} onPointerEnter={updateCursor} onPointerMove={updateCursor} onPointerLeave={onCursorLeave}>
     <div className="project-image"><Image src={item.image} alt={item.title} width={508} height={306}/><span>0{index+1}</span></div>
     <h3>{item.title}</h3><div className="project-actions" onPointerEnter={onCursorLeave}>
       {item.liveUrl?<a href={item.liveUrl} target="_blank" rel="noreferrer" onClick={event=>event.stopPropagation()}><LinkIcon/> View live link</a>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Live link unavailable</span>}
@@ -42,7 +49,7 @@ export function ProjectCarousel({currentSlug,variant="home"}:{currentSlug?:strin
     return()=>{window.removeEventListener("pointermove",check);window.removeEventListener("pointercancel",hide);window.removeEventListener("scroll",hide);window.removeEventListener("blur",hide)};
   },[]);
   useEffect(()=>{
-    const query=window.matchMedia("(min-width: 1101px) and (hover: hover) and (pointer: fine)");
+    const query=window.matchMedia("(min-width: 701px) and (hover: hover) and (pointer: fine)");
     const sync=()=>{setCursorEnabled(query.matches);if(!query.matches)setCursor(current=>({...current,visible:false}))};
     sync();
     query.addEventListener("change",sync);
@@ -64,8 +71,8 @@ export function ProjectCarousel({currentSlug,variant="home"}:{currentSlug?:strin
     const nearest=cards.reduce((best,card,index)=>Math.abs(card.offsetLeft+card.offsetWidth/2-center)<Math.abs(cards[best].offsetLeft+cards[best].offsetWidth/2-center)?index:best,0);
     if(nearest!==active)setActive(nearest);
   };
-  return <section className={`f-projects ${variant==="related"?"case-projects":""}`} id={variant==="home"?"projects":undefined}>
-    <div className="project-heading"><h2>{variant==="related"?"Explore more projects":"My Projects"}</h2><div className="carousel-meta"><span>0{active+1} / 0{items.length}</span><div className="carousel-controls"><button onClick={()=>move(-1)} disabled={active===0} aria-label="Previous projects"><ArrowLeft/></button><button onClick={()=>move(1)} disabled={active===items.length-1} aria-label="Next projects"><ArrowRight/></button></div></div></div>
+  return <section className={`f-projects ${variant==="related"?"case-projects":""}`} id={variant==="home"?"projects":undefined} data-cursor-enabled={cursorEnabled}>
+    <div className="project-heading"><h2>{variant==="related"?"Explore more projects":"My Projects"}</h2><div className="carousel-meta"><span>0{active+1} / 0{items.length}</span><div className="carousel-controls"><button data-cuelume-release="page" onClick={()=>move(-1)} disabled={active===0} aria-label="Previous projects"><ArrowLeft/></button><button data-cuelume-release="page" onClick={()=>move(1)} disabled={active===items.length-1} aria-label="Next projects"><ArrowRight/></button></div></div></div>
     <div className="carousel-window"><div className="f-project-rail" ref={rail} onScroll={cursorEnabled?syncActive:undefined}>{items.map((item,index)=><ProjectSlide item={item} index={index} active={active===index} cursorEnabled={cursorEnabled} onOpen={()=>router.push(`/work/${item.slug}`)} onCursor={(x,y,locked)=>setCursor({visible:true,x,y,locked})} onCursorLeave={()=>setCursor(current=>({...current,visible:false}))} key={item.title}/>)}</div></div>
     <div className={`project-card-cursor${cursor.visible?" is-visible":""}${cursor.locked?" is-locked":""}`} style={{left:cursor.x,top:cursor.y}} aria-hidden="true">{cursor.locked?<><Lock/> Locked</>:"View case study"}</div>
   </section>;

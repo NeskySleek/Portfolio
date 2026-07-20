@@ -1,28 +1,23 @@
 "use client";
 
 import { Volume2, VolumeX } from "lucide-react";
+import { play, setEnabled as setCuelumeEnabled } from "cuelume";
 import { useEffect, useState } from "react";
+import { SOUND_PREFERENCE_KEY } from "./interaction-sounds";
 
 export function SoundToggle() {
-  const [enabled, setEnabled] = useState(false);
-  useEffect(() => setEnabled(localStorage.getItem("portfolio-sound") === "on"), []);
+  const [enabled, setEnabled] = useState(true);
+  useEffect(() => setEnabled(localStorage.getItem(SOUND_PREFERENCE_KEY) !== "off"), []);
 
   const toggle = () => {
     const next = !enabled;
     setEnabled(next);
-    localStorage.setItem("portfolio-sound", next ? "on" : "off");
+    localStorage.setItem(SOUND_PREFERENCE_KEY, next ? "on" : "off");
+    setCuelumeEnabled(next);
     if (next) {
-      const AudioCtx = window.AudioContext || (window as typeof window & { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.frequency.setValueAtTime(420, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(680, ctx.currentTime + 0.12);
-      gain.gain.setValueAtTime(0.035, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
-      osc.connect(gain).connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.15);
+      play("ready");
     }
   };
 
-  return <button className="icon-button" onClick={toggle} aria-label={enabled ? "Turn sound off" : "Turn sound on"}>{enabled ? <Volume2 size={15}/> : <VolumeX size={15}/>}</button>;
+  return <button className="icon-button sound-toggle" type="button" onClick={toggle} aria-pressed={enabled} aria-label={enabled ? "Turn interaction sounds off" : "Turn interaction sounds on"}>{enabled ? <Volume2 size={15}/> : <VolumeX size={15}/>}</button>;
 }

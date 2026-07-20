@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { CalendarDays, Instagram, Linkedin, Mail, X } from "lucide-react";
+import { CalendarDays, Instagram, Linkedin, Mail } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -33,10 +33,9 @@ export function AnimatedHero() {
     <h1 aria-label={heroText}>
       <span className="tele-line" aria-hidden="true">{heroText.split(" ").map((word, wordIndex) => <span className="tele-word" key={`${word}-${wordIndex}`}>{word.split("").map((letter, characterIndex) => {const order=letterIndex++;return <motion.i key={`${letter}-${characterIndex}`} initial={false} animate={{ color: reduced||visible?"var(--figma-text)":"var(--figma-soft)" }} transition={{ duration: .18, delay: reduced ? 0 : (visible ? 0.12 + order * 0.012 : (totalLetters - order) * 0.0025), ease: [0.16, 1, 0.3, 1] }}>{letter}</motion.i>})}</span>)}</span>
     </h1>
-    <motion.div className="f-actions" initial={false} animate={visible?{opacity:1,y:0}:{opacity:0,y:12}} transition={{duration:.45,delay:visible?.18:0,ease:[.16,1,.3,1]}}><motion.a whileHover={reduced?undefined:{y:-3,scale:1.02}} whileTap={reduced?undefined:{scale:.97}} transition={{type:"spring",stiffness:420,damping:24}} href="mailto:newman.ogbo.s@gmail.com" className="f-pill"><Mail/> Get in Touch</motion.a><motion.a whileHover={reduced?undefined:{y:-3,scale:1.02}} whileTap={reduced?undefined:{scale:.97}} transition={{type:"spring",stiffness:420,damping:24}} href="mailto:newman.ogbo.s@gmail.com?subject=Schedule a call" className="f-pill dark"><CalendarDays/> Schedule a Call</motion.a><motion.div className="f-socials" aria-label="Social links">{([
-      [Instagram,"Instagram","https://instagram.com"],
-      [X,"X","https://x.com"],
-      [Linkedin,"LinkedIn","https://linkedin.com"],
+    <motion.div className="f-actions" initial={false} animate={visible?{opacity:1,y:0}:{opacity:0,y:12}} transition={{duration:.45,delay:visible?.18:0,ease:[.16,1,.3,1]}}><motion.a data-cuelume-press data-cuelume-release whileHover={reduced?undefined:{y:-3,scale:1.02}} whileTap={reduced?undefined:{scale:.97}} transition={{type:"spring",stiffness:420,damping:24}} href="mailto:newman.ogbo.s@gmail.com" className="f-pill"><Mail/> Get in Touch</motion.a><motion.a data-cuelume-press data-cuelume-release whileHover={reduced?undefined:{y:-3,scale:1.02}} whileTap={reduced?undefined:{scale:.97}} transition={{type:"spring",stiffness:420,damping:24}} href="https://calendly.com/newmanogbo" target="_blank" rel="noreferrer" className="f-pill dark"><CalendarDays/> Schedule a Call</motion.a><motion.div className="f-socials" aria-label="Social links">{([
+      [Instagram,"Instagram","https://www.instagram.com/i_am_nesky/"],
+      [Linkedin,"LinkedIn","https://www.linkedin.com/in/newmanogbo/"],
     ] as const).map(([Icon,label,href],index)=><motion.a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} initial={reduced?false:{opacity:0,y:8}} animate={visible?{opacity:1,y:0}:{opacity:0,y:8}} whileHover={reduced?undefined:{y:-4,rotate:index===1?-6:6,scale:1.08}} whileTap={reduced?undefined:{scale:.9}} transition={{delay:reduced?0:.24+index*.06,type:"spring",stiffness:440,damping:22}}><Icon aria-hidden="true"/><span>{label}</span></motion.a>)}</motion.div></motion.div>
   </section>;
 }

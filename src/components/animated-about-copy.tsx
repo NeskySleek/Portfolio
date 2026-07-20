@@ -25,6 +25,6 @@ export function AnimatedAboutCopy(){
         return <motion.span className={strong?"about-letter emphasized":"about-letter"} key={`${paragraphIndex}-${index}`} initial={false} animate={{color:reduced||visible?(strong?"var(--figma-text)":"var(--figma-muted)"):"var(--figma-soft)"}} transition={{duration:visible?.16:.1,delay:reduced||!visible?0:delay,ease:[.16,1,.3,1]}}>{letter}</motion.span>;
       })}</span></p>;
     })}
-    <motion.div className="f-about-actions" initial={reduced?false:{opacity:0,y:10}} animate={visible?{opacity:1,y:0}:{opacity:0,y:10}} transition={{duration:visible?.45:.18,delay:reduced||!visible?0:.65,ease:[.16,1,.3,1]}}><a href="/about">Find Out More</a><a href="mailto:newman.ogbo.s@gmail.com?subject=CV request"><ArrowDownToLine/> Download Full CV</a></motion.div>
+    <motion.div className="f-about-actions" initial={reduced?false:{opacity:0,y:10}} animate={visible?{opacity:1,y:0}:{opacity:0,y:10}} transition={{duration:visible?.45:.18,delay:reduced||!visible?0:.65,ease:[.16,1,.3,1]}}><a href="/about">Find Out More</a><a href="/resume/newman-ogbo-resume.pdf" target="_blank" rel="noreferrer"><ArrowDownToLine/> Download Full CV</a></motion.div>
   </div>;
 }

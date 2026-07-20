@@ -88,7 +88,7 @@ export function AboutBento({ variant = "home" }: { variant?: "home" | "sidebar" 
           <time>{period}</time><strong>{role}</strong><span className="company-popover-wrap">{href ? <a href={href} target="_blank" rel="noreferrer">{company}</a> : <button type="button">{company}</button>}<span className="company-popover" role="tooltip"><span><b>{company}</b><i className={href ? "is-live" : "is-offline"}>{href ? "Live" : "Not live"}</i></span><small>{description}</small></span></span>
         </motion.div>)}
       </div>
-      <a href="mailto:newman.ogbo.s@gmail.com?subject=CV request"><FileText aria-hidden="true" /> Download CV</a>
+      <a href="/resume/newman-ogbo-resume.pdf" target="_blank" rel="noreferrer"><FileText aria-hidden="true" /> Download CV</a>
     </motion.article>;
 
   const outsideCard = <motion.article key={`${variant}-outside`} className="about-bento-card about-outside" {...card(3)} onHoverStart={() => enterCard("outside")} onHoverEnd={() => setActiveCard(null)}>

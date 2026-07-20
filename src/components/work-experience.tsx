@@ -13,6 +13,6 @@ export function WorkExperience({ showDownload = false }: { showDownload?: boolea
     {roles.map(([period, role, company]) => <div key={company}>
       <time>{period}</time><strong>{role}</strong><span>{company}</span>
     </div>)}
-    {showDownload && <a className="experience-cv-link" href="mailto:newman.ogbo.s@gmail.com?subject=CV request"><ArrowDownToLine /> Download Full CV</a>}
+    {showDownload && <a className="experience-cv-link" href="/resume/newman-ogbo-resume.pdf" target="_blank" rel="noreferrer"><ArrowDownToLine /> Download Full CV</a>}
   </section>;
 }

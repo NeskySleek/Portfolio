@@ -6,6 +6,7 @@ import { ProjectVisual } from "@/components/project-visual";
 import { Reveal } from "@/components/reveal";
 import Image from "next/image";
 import { ProjectCarousel } from "@/components/project-carousel";
+import { CaseMediaPreview } from "@/components/case-media-preview";
 
 export function generateStaticParams(){return projects.map(({slug})=>({slug}));}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const p=getProject((await params).slug);return {title:p?.title ?? "Project",description:p?.summary};}
@@ -17,7 +18,7 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
     <section id="problem" className="case-anchor"><Reveal className="case-section"><p className="eyebrow">02 / The real problem</p><h2>Complexity stood<br/>in the way.</h2><p>{project.problem}</p><blockquote>{project.insight}</blockquote>{details&&<ul className="case-goals">{details.goals.map(goal=><li key={goal}>{goal}</li>)}</ul>}</Reveal></section>
     {details&&<section id="exploration" className="case-anchor"><Reveal className="case-section"><p className="eyebrow">03 / Design thinking & exploration</p><h2>Clarity beats<br/>flexibility.</h2><p>{details.exploration}</p></Reveal></section>}
     <Reveal className="metric-block"><strong>{project.metric}</strong><p>{project.impact}</p></Reveal>
-    <section id="decisions" className="case-anchor"><Reveal className="case-section"><p className="eyebrow">04 / Key product decisions</p><h2>A marketplace built<br/>around outcomes.</h2><p>{project.solution}</p>{details&&<div className="case-screen-list">{details.images.filter(image=>image.featured).map(image=><figure key={image.src}><div className="case-screen-media"><Image src={image.src} alt={image.alt} width={1758} height={1080} sizes="(max-width: 800px) 100vw, 808px" unoptimized={image.src.endsWith(".gif")}/></div><figcaption><strong>{image.caption}</strong>{image.description&&<em>{image.description}</em>}</figcaption></figure>)}</div>}</Reveal></section>
+    <section id="decisions" className="case-anchor"><Reveal className="case-section"><p className="eyebrow">04 / Key product decisions</p><h2>A marketplace built<br/>around outcomes.</h2><p>{project.solution}</p>{details&&<CaseMediaPreview items={details.images.filter(image=>image.featured)}/>}</Reveal></section>
     <section id="reflection" className="case-anchor"><Reveal className="case-section"><p className="eyebrow">05 / Outcome & reflection</p><h2>What stayed<br/>with me.</h2><p>{project.learnings}</p></Reveal></section>
   </div></div>
   <ProjectCarousel currentSlug={project.slug} variant="related"/>
