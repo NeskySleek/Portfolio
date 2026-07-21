@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, FileText, Link as LinkIcon, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const work = [
   { image: "/figma/project-web.png", title: "Defining Lipaworld Marketplace Web App", slug: "open-circles", caseStudyAvailable: true, liveUrl: null },
@@ -15,6 +16,13 @@ const work = [
 type WorkItem = (typeof work)[number];
 
 function ProjectSlide({item,index,active,cursorEnabled,onOpen,onCursor,onCursorLeave}:{item:WorkItem;index:number;active:boolean;cursorEnabled:boolean;onOpen:()=>void;onCursor:(x:number,y:number,locked:boolean)=>void;onCursorLeave:()=>void}){
+  const cardRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const centered = useInView(cardRef, { once: false, amount: .01, margin: "-43% 0px -43% 0px" });
+  const [hasEntered, setHasEntered] = useState(false);
+  useEffect(() => {
+    if (centered) setHasEntered(true);
+  }, [centered]);
   const updateCursor = (event: React.PointerEvent<HTMLElement>) => {
     if (!cursorEnabled || (event.target as HTMLElement).closest(".project-actions")) {
       onCursorLeave();
@@ -22,14 +30,16 @@ function ProjectSlide({item,index,active,cursorEnabled,onOpen,onCursor,onCursorL
     }
     onCursor(event.clientX,event.clientY,!item.caseStudyAvailable);
   };
-  return <article data-active={active} data-available={item.caseStudyAvailable} data-cuelume-release={item.caseStudyAvailable?"page":undefined} aria-current={active?"true":undefined} role={item.caseStudyAvailable?"link":undefined} tabIndex={item.caseStudyAvailable?0:-1} onClick={()=>item.caseStudyAvailable&&onOpen()} onKeyDown={event=>{if(item.caseStudyAvailable&&(event.key==="Enter"||event.key===" ")){event.preventDefault();onOpen()}}} onPointerEnter={updateCursor} onPointerMove={updateCursor} onPointerLeave={onCursorLeave}>
+  const revealed = reduced || centered;
+  const hiddenState = hasEntered ? {opacity:0,y:-16,scale:.99} : {opacity:0,y:42,scale:.985};
+  return <motion.article ref={cardRef} data-active={active} data-available={item.caseStudyAvailable} data-cuelume-release={item.caseStudyAvailable?"page":undefined} aria-current={active?"true":undefined} role={item.caseStudyAvailable?"link":undefined} tabIndex={item.caseStudyAvailable?0:-1} initial={false} animate={revealed?{opacity:1,y:0,scale:1}:hiddenState} transition={revealed?{duration:reduced?0:.72,delay:index*.055,ease:[.16,1,.3,1]}:{duration:reduced?0:.38,delay:0,ease:[.55,0,1,.45]}} onClick={()=>item.caseStudyAvailable&&onOpen()} onKeyDown={event=>{if(item.caseStudyAvailable&&(event.key==="Enter"||event.key===" ")){event.preventDefault();onOpen()}}} onPointerEnter={updateCursor} onPointerMove={updateCursor} onPointerLeave={onCursorLeave}>
     <div className="project-image"><Image src={item.image} alt={item.title} width={508} height={306}/><span>0{index+1}</span></div>
     <h3>{item.title}</h3><div className="project-actions" onPointerEnter={onCursorLeave}>
       {item.liveUrl?<a href={item.liveUrl} target="_blank" rel="noreferrer" onClick={event=>event.stopPropagation()}><LinkIcon/> View live link</a>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Live link unavailable</span>}
       {item.caseStudyAvailable?<Link href={`/work/${item.slug}`} onClick={event=>event.stopPropagation()}><FileText/> View case study</Link>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Case study unavailable</span>}
       <time>2025</time>
     </div>
-  </article>;
+  </motion.article>;
 }
 
 export function ProjectCarousel({currentSlug,variant="home"}:{currentSlug?:string;variant?:"home"|"related"}={}){

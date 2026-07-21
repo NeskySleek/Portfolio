@@ -45,7 +45,7 @@ html{scroll-snap-type:y proximity;scroll-padding-top:0}.site-loading{overflow:hi
 @media(max-width:800px){.footer{height:500px;min-height:500px;padding:60px 18px 90px}}
 
 /* Stable native scroll with one-time section reveals */
-html{scroll-snap-type:none;scroll-behavior:smooth}.figma-home>.scroll-section{scroll-snap-align:none;opacity:0;transform:translate3d(0,32px,0);filter:none;transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}.figma-home>.scroll-section.section-visible{opacity:1;transform:translate3d(0,0,0);filter:none;will-change:auto}.footer{scroll-snap-align:none}
+html{scroll-snap-type:none;scroll-behavior:smooth}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}.figma-home>.scroll-section{scroll-snap-align:none;opacity:0;transform:translate3d(0,32px,0);filter:none;transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}.figma-home>.scroll-section.section-visible{opacity:1;transform:translate3d(0,0,0);filter:none;will-change:auto}.footer{scroll-snap-align:none}
 @media(max-width:800px){.figma-home>.scroll-section{transform:translate3d(0,20px,0);transition-duration:.55s,.7s}}
 
 /* Expanded color archive */
@@ -96,7 +96,7 @@ html{scroll-snap-type:none;scroll-behavior:smooth}.figma-home>.scroll-section{sc
 /* Prevent sticky hover states from disrupting touch layouts */
 @media(hover:none),(pointer:coarse){.f-project-rail article:hover,.f-project-rail article[data-active="true"]:hover,.carousel-window .f-project-rail article:hover,.carousel-window .f-project-rail article[data-active="true"]:hover{transform:none;opacity:1}.f-project-rail article:hover .project-image img,.f-project-rail article:hover .project-parallax,.project-image:hover img{transform:none;filter:none}.f-project-rail article:hover .project-image>span{opacity:0;transform:translateY(-7px)}.gallery-item:hover,.gallery-item:nth-child(even):hover{transform:scale(.78);filter:none;z-index:auto}.carousel-controls button:hover{background:transparent;color:var(--figma-text);transform:none}}
 
-@media(max-width:700px){.f-project-rail,.f-project-rail article,.f-project-rail article:hover,.f-project-rail article[data-active="true"],.f-project-rail article[data-active="true"]:hover{transform:none!important;filter:none!important;opacity:1!important}.f-project-rail article:hover .project-image,.f-project-rail article:hover .project-image img,.project-image:hover,.project-image:hover img{transform:none!important;filter:none!important}.f-project-rail article .project-image>span,.f-project-rail article:hover .project-image>span{display:none!important;opacity:0!important}.f-project-rail article,.project-image,.project-image img{transition:none!important}}
+@media(max-width:700px){.f-project-rail{transform:none!important;filter:none!important}.f-project-rail article:hover .project-image,.f-project-rail article:hover .project-image img,.project-image:hover,.project-image:hover img{transform:none!important;filter:none!important}.f-project-rail article .project-image>span,.f-project-rail article:hover .project-image>span{display:none!important;opacity:0!important}.project-image,.project-image img{transition:none!important}}
 
 .about-letter{white-space:pre-wrap;will-change:color}.about-letter.emphasized{font-weight:700}
 
@@ -201,7 +201,7 @@ body:has(.playground-page){overflow:hidden;background:var(--figma-bg)}body:has(.
 .about-character-copy>span>span{will-change:color}
 .company-popover-wrap{position:relative;padding:0!important;background:none!important}
 .about-work{overflow:visible;z-index:3}.about-work:has(.company-popover-wrap:hover),.about-work:has(.company-popover-wrap:focus-within){z-index:20}
-.company-popover-wrap>a,.company-popover-wrap>button{display:block;padding:4px 8px;border:0;border-radius:4px;background:color-mix(in srgb,var(--figma-text) 4%,transparent);color:inherit;font:inherit;cursor:pointer}
+.company-popover-wrap>a,.company-popover-wrap>button{display:inline-flex;width:max-content;max-width:100%;align-items:center;padding:4px 8px;border:0;border-radius:4px;background:color-mix(in srgb,var(--figma-text) 4%,transparent);color:inherit;font:inherit;cursor:pointer}
 .company-popover-wrap>a:hover,.company-popover-wrap>button:hover{background:color-mix(in srgb,var(--figma-text) 9%,transparent)}
 .company-popover{position:absolute;z-index:50;left:50%;bottom:calc(100% + 10px);width:240px;padding:16px!important;border-radius:18px!important;overflow:hidden;background:var(--figma-surface)!important;color:var(--figma-text);box-shadow:0 18px 55px #0002;border:1px solid var(--figma-border);opacity:0;transform:translate(-50%,8px) scale(.97);pointer-events:none;transition:opacity .18s,transform .24s cubic-bezier(.16,1,.3,1)}
 .company-popover-wrap:hover .company-popover,.company-popover-wrap:focus-within .company-popover{opacity:1;transform:translate(-50%,0) scale(1)}
@@ -338,6 +338,7 @@ body:has(.playground-page){overflow:hidden;background:var(--figma-bg)}body:has(.
 .figma-home>.f-projects .f-project-rail{min-width:0}
 .figma-home>.f-projects .f-project-rail article{box-sizing:border-box;min-width:0}
 .figma-home>.f-projects .project-image{contain:layout paint}
+@media(min-width:701px){.figma-home>.f-projects .f-project-rail article{opacity:1!important;transform:none!important}}
 /* Keep phones, tablets, and narrow desktop windows in one layout mode. The
    former 800/801px switch collapsed the section and changed every card's
    dimensions in a single frame, which looked like a hover/scroll jump. */
@@ -350,7 +351,7 @@ body:has(.playground-page){overflow:hidden;background:var(--figma-bg)}body:has(.
   .figma-home>.f-projects .f-project-rail article,
   .figma-home>.f-projects .f-project-rail article[data-active="true"],
   .figma-home>.f-projects .f-project-rail article:hover,
-  .figma-home>.f-projects .f-project-rail article[data-active="true"]:hover{width:100%;max-width:100%;padding:0;opacity:1;transform:none!important;transition:none!important;cursor:default!important}
+  .figma-home>.f-projects .f-project-rail article[data-active="true"]:hover{width:100%;max-width:100%;padding:0;cursor:default!important}
   .figma-home>.f-projects .project-image{width:100%;height:auto;aspect-ratio:508/306}
   .figma-home>.f-projects .project-image img{width:100%;height:100%;object-fit:cover;transform:none!important;filter:none!important;transition:none!important}
   .figma-home>.f-projects .project-image>span,.figma-home>.f-projects .project-card-cursor{display:none!important}
@@ -362,14 +363,14 @@ body:has(.playground-page){overflow:hidden;background:var(--figma-bg)}body:has(.
   .f-project-rail article,
   .f-project-rail article:hover,
   .f-project-rail article[data-active="true"],
-  .f-project-rail article[data-active="true"]:hover{transform:none!important;transition:none!important;opacity:1!important;cursor:default!important}
+  .f-project-rail article[data-active="true"]:hover{cursor:default!important}
   .f-project-rail article:hover .project-image img,
   .f-project-rail article:hover .project-parallax,
   .project-image:hover img{transform:none!important;filter:none!important}
   .project-card-cursor{display:none!important}
   .project-image,.project-parallax,.project-image img{will-change:auto!important}
   .project-actions a:hover,.project-actions a:focus-visible{transform:none}
-  .figma-home>.f-projects>*{opacity:1!important;transform:none!important;transition:none!important;will-change:auto!important}
+  .figma-home>.f-projects>.project-heading,.figma-home>.f-projects>.carousel-window{opacity:1!important;transform:none!important;transition:none!important;will-change:auto!important}
   .figma-home>.f-projects .carousel-window,.figma-home>.f-projects .f-project-rail{contain:none;transform:none!important}
   .figma-home>.f-projects .project-image{aspect-ratio:508/306;height:auto;overflow:hidden}
   .figma-home>.f-projects .project-image img{width:100%;height:100%;object-fit:cover}
@@ -385,7 +386,7 @@ body:has(.playground-page){overflow:hidden;background:var(--figma-bg)}body:has(.
   .about-role-list>div:last-child{padding-bottom:0;border-bottom:0}
   .about-role-list time{grid-column:1/-1;font-size:13px;line-height:1.2}
   .about-role-list strong{grid-column:1;font-size:12px;line-height:1.35}
-  .about-role-list .company-popover-wrap{grid-column:2;align-self:start}
+  .about-role-list .company-popover-wrap{grid-column:2;align-self:start;justify-self:end;width:max-content;max-width:100%}
   .about-work>a,.about-summary>a{min-height:48px;margin-top:26px;padding:12px 18px;border:0;border-radius:32px;justify-content:center;font-size:12px;line-height:1}
   .about-work>a svg,.about-summary>a svg{width:16px;height:16px}
 
