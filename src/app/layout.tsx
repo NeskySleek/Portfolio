@@ -6,6 +6,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SiteExperience } from "@/components/site-experience";
 import { InteractionSounds } from "@/components/interaction-sounds";
+import { Analytics } from "@vercel/analytics/next";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -38,5 +39,5 @@ export const metadata: Metadata = {
 const themeScript = `(function(){try{var t=localStorage.getItem('portfolio-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html: themeScript}}/></head><body suppressHydrationWarning className={`${mono.variable} ${sans.variable}`}><ThemeProvider><InteractionSounds/><SiteExperience/><Header/><main>{children}</main><Footer/></ThemeProvider></body></html>;
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html: themeScript}}/></head><body suppressHydrationWarning className={`${mono.variable} ${sans.variable}`}><ThemeProvider><InteractionSounds/><SiteExperience/><Header/><main>{children}</main><Footer/></ThemeProvider><Analytics /></body></html>;
 }
