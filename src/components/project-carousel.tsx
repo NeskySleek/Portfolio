@@ -7,13 +7,37 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
-const work = [
-  { image: "/figma/project-web.png", title: "Defining Lipaworld Marketplace Web App", slug: "open-circles", caseStudyAvailable: true, liveUrl: null },
-  { image: "/figma/project-mobile.png", title: "Building the Lipaworld Mobile App: Marketplace Wallet Integration", slug: "ledgerly", caseStudyAvailable: false, liveUrl: null },
+type WorkItem = {
+  image: string;
+  title: string;
+  slug: string;
+  caseStudyAvailable: boolean;
+  liveUrl: string | null;
+  storeLinks?: { ios: string; android: string };
+};
+
+const work: WorkItem[] = [
+  { image: "/figma/project-web.png", title: "Defining Lipaworld Marketplace Web App", slug: "lipaworld-webapp", caseStudyAvailable: true, liveUrl: null },
+  {
+    image: "/figma/project-mobile.png",
+    title: "Building the Lipaworld Mobile App: Marketplace × Wallet Integration",
+    slug: "lipaworld-mobile",
+    caseStudyAvailable: true,
+    liveUrl: null,
+    storeLinks: {
+      ios: "https://apps.apple.com/ng/app/lipaworld-global-banking/id6741941392",
+      android: "https://play.google.com/store/apps/details?id=com.lipaworld",
+    },
+  },
   { image: "/figma/cuppidart-cover.png", title: "Cuppidart — Designing a Digital Love-Letter Experience", slug: "cuppidart", caseStudyAvailable: false, liveUrl: null }
 ];
 
-type WorkItem = (typeof work)[number];
+function appStoreUrl(item: WorkItem) {
+  if (!item.storeLinks) return item.liveUrl;
+  return /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)
+    ? item.storeLinks.ios
+    : item.storeLinks.android;
+}
 
 function ProjectSlide({item,index,active,cursorEnabled,onOpen,onCursor,onCursorLeave}:{item:WorkItem;index:number;active:boolean;cursorEnabled:boolean;onOpen:()=>void;onCursor:(x:number,y:number,locked:boolean)=>void;onCursorLeave:()=>void}){
   const cardRef = useRef<HTMLElement>(null);
@@ -35,7 +59,7 @@ function ProjectSlide({item,index,active,cursorEnabled,onOpen,onCursor,onCursorL
   return <motion.article ref={cardRef} data-active={active} data-available={item.caseStudyAvailable} data-cuelume-release={item.caseStudyAvailable?"page":undefined} aria-current={active?"true":undefined} role={item.caseStudyAvailable?"link":undefined} tabIndex={item.caseStudyAvailable?0:-1} initial={false} animate={revealed?{opacity:1,y:0,scale:1}:hiddenState} transition={revealed?{duration:reduced?0:.72,delay:index*.055,ease:[.16,1,.3,1]}:{duration:reduced?0:.38,delay:0,ease:[.55,0,1,.45]}} onClick={()=>item.caseStudyAvailable&&onOpen()} onKeyDown={event=>{if(item.caseStudyAvailable&&(event.key==="Enter"||event.key===" ")){event.preventDefault();onOpen()}}} onPointerEnter={updateCursor} onPointerMove={updateCursor} onPointerLeave={onCursorLeave}>
     <div className="project-image"><Image src={item.image} alt={item.title} width={508} height={306}/><span>0{index+1}</span></div>
     <h3>{item.title}</h3><div className="project-actions" onPointerEnter={onCursorLeave}>
-      {item.liveUrl?<a href={item.liveUrl} target="_blank" rel="noreferrer" onClick={event=>event.stopPropagation()}><LinkIcon/> View live link</a>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Live link unavailable</span>}
+      {item.liveUrl||item.storeLinks?<a href={item.liveUrl??item.storeLinks?.android} target="_blank" rel="noreferrer" onClick={event=>{event.stopPropagation();if(item.storeLinks){event.preventDefault();const url=appStoreUrl(item);if(url)window.open(url,"_blank","noopener,noreferrer")}}}><LinkIcon/> {item.storeLinks?"View live app":"View live link"}</a>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Live link unavailable</span>}
       {item.caseStudyAvailable?<Link href={`/work/${item.slug}`} onClick={event=>event.stopPropagation()}><FileText/> View case study</Link>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Case study unavailable</span>}
       <time>2025</time>
     </div>

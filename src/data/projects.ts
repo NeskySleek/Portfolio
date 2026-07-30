@@ -1,4 +1,4 @@
-export type CaseStudyImage = { src: string; alt: string; caption: string; group: "marketplace" | "ownership"; description?: string; featured?: boolean; mediaType?: "image" | "video" };
+export type CaseStudyImage = { src: string; alt: string; caption: string; group: "marketplace" | "ownership"; description?: string; featured?: boolean; appScreenshot?: boolean; mediaType?: "image" | "video" };
 
 export type Project = {
   slug: string;
@@ -13,6 +13,7 @@ export type Project = {
   metric: string;
   tags: string[];
   color: string;
+  storeLinks?: { ios: string; android: string };
   problem: string;
   insight: string;
   solution: string;
@@ -21,6 +22,12 @@ export type Project = {
     scope: string;
     tools: string;
     platform: string;
+    contextTitle?: string;
+    contextBody?: string;
+    problemTitle?: string;
+    explorationTitle?: string;
+    decisionsTitle?: string;
+    reflectionTitle?: string;
     goals: string[];
     exploration: string;
     decisions: Array<{ title: string; body: string }>;
@@ -30,7 +37,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "open-circles",
+    slug: "lipaworld-webapp",
     number: "01",
     title: "Defining Lipaworld Marketplace Web App",
     kicker: "Case Study / Web App / E-Commerce",
@@ -89,22 +96,84 @@ export const projects: Project[] = [
     }
   },
   {
-    slug: "ledgerly",
+    slug: "lipaworld-mobile",
     number: "02",
-    title: "Ledgerly",
-    kicker: "Fintech / Mobile",
-    summary: "Making daily cash flow legible for independent businesses across West Africa.",
+    title: "Building the Lipaworld Mobile App: Marketplace × Wallet Integration",
+    kicker: "Case Study / Mobile App / Fintech",
+    summary: "Designing two focused products under one roof: a marketplace for everyday services and a full-featured wallet for moving and managing money.",
     year: "2025",
-    role: "Senior Product Designer",
-    timeline: "10 weeks",
-    impact: "31% faster reconciliation",
-    metric: "31%",
-    tags: ["Fintech", "Systems", "Mobile"],
-    color: "#2067ff",
-    problem: "Small business owners were stitching together receipts, bank alerts, and memory to understand whether the day was profitable.",
-    insight: "People did not need more accounting features. They needed a calm, reliable answer to one question: ‘How did today go?’",
-    solution: "A daily ledger with plain-language summaries, confidence cues, and a reconcile flow designed for interrupted, one-handed use.",
-    learnings: "Clarity is a product feature. The best financial interface made complex data feel reassuring without hiding uncertainty."
+    role: "Product & Visual Designer",
+    timeline: "January — September 2025",
+    impact: "A clear marketplace and wallet experience",
+    metric: "2",
+    tags: ["Product strategy", "UX/UI", "Mobile"],
+    color: "#2fbeae",
+    storeLinks: {
+      ios: "https://apps.apple.com/ng/app/lipaworld-global-banking/id6741941392",
+      android: "https://play.google.com/store/apps/details?id=com.lipaworld"
+    },
+    problem: "Users came to Lipaworld for different reasons. Some wanted to buy vouchers and services quickly, while others wanted to send, receive, and manage money—especially from abroad. Blending both needs into one home experience risked confusion, cognitive overload, and a loss of clarity.",
+    insight: "How might we give the marketplace and wallet enough space to feel complete, while keeping access between them effortless?",
+    solution: "A top-level tab system separates the marketplace from the wallet. Each product has its own focused navigation and flows, but both remain immediately accessible from the same home experience.",
+    learnings: "Closely related products do not need to share one interface. Clear separation made both experiences easier to understand, while a consistent system preserved the feeling of one connected Lipaworld product.",
+    caseStudy: {
+      scope: "Product Strategy · UX/UI · Branding",
+      tools: "Figma",
+      platform: "Mobile App (iOS & Android)",
+      contextTitle: "Two powerful products,\none connected experience.",
+      contextBody: "Lipaworld’s mobile app was designed to balance two distinct user needs: accessing everyday services through a marketplace and managing money through a full-featured wallet. The challenge was not simply combining both, but ensuring neither experience felt compromised. From the start, we treated the marketplace and the wallet as two powerful but different products living under one roof.",
+      problemTitle: "Different intents,\none crowded home.",
+      explorationTitle: "Separate the products,\nconnect the journeys.",
+      decisionsTitle: "Marketplace and wallet,\neach with room to work.",
+      reflectionTitle: "What the separation\nmade possible.",
+      goals: [
+        "Keep marketplace discovery fast and immediately understandable",
+        "Give the wallet the depth and clarity of a standalone fintech product",
+        "Make movement between both experiences effortless",
+        "Build reusable flows for recipients, checkout, and money movement"
+      ],
+      exploration: "Early concepts blended marketplace actions, account balances, and money movement into one dashboard. The result asked users to process too much at once. Separating the products at the top level created a clearer mental model: browse and purchase in Marketplace; send, receive, and manage money in Wallet.",
+      decisions: [
+        {
+          title: "Clear separation, seamless access",
+          body: "A top-level tab system gives the Marketplace and Wallet their own focused home experiences. Each can be understood independently without making either one difficult to reach."
+        },
+        {
+          title: "Design the marketplace around intent",
+          body: "Vouchers lead the marketplace, with scannable discovery, a clear checkout entry point, and recipient options that adapt to sending to a Lipaworld user, an external recipient, or yourself."
+        },
+        {
+          title: "Treat the wallet as a complete product",
+          body: "The wallet is not a secondary feature. Its home, send-money, recipient, confirmation, and offramp flows were designed as a coherent fintech experience with clarity at every critical step."
+        }
+      ],
+      images: [
+        { src: "/images/case-studies/lipaworld-mobile/cover.png", alt: "Lipaworld mobile marketplace and wallet app cover", caption: "Lipaworld Mobile App", group: "marketplace" },
+        { src: "/images/case-studies/lipaworld-mobile/app-screenshots/Global Banking.png", alt: "Lipaworld global banking app screen", caption: "Global Banking for Everyone", group: "marketplace", appScreenshot: true },
+        { src: "/images/case-studies/lipaworld-mobile/app-screenshots/Send and Receive stable coin.png", alt: "Lipaworld stablecoin transfer app screen", caption: "Send and Receive Stablecoins", group: "marketplace", appScreenshot: true },
+        { src: "/images/case-studies/lipaworld-mobile/app-screenshots/Spend and withdraw with ease.png", alt: "Lipaworld spending and withdrawal app screen", caption: "Spend and Withdraw with Ease", group: "marketplace", appScreenshot: true },
+        { src: "/images/case-studies/lipaworld-mobile/app-screenshots/Browse marketplace.png", alt: "Lipaworld mobile marketplace app screen", caption: "Browse Our Marketplace", group: "marketplace", appScreenshot: true },
+        { src: "/images/case-studies/lipaworld-mobile/app-screenshots/Multiple deposit options.png", alt: "Lipaworld mobile deposit options app screen", caption: "Multiple Deposit Options Available", group: "ownership", appScreenshot: true },
+        { src: "/images/case-studies/lipaworld-mobile/app-screenshots/Get USD EUR GBP account.png", alt: "Lipaworld multi-currency bank account app screen", caption: "Get a USD, EUR, or GBP Bank Account", group: "ownership", appScreenshot: true },
+        { src: "/images/case-studies/lipaworld-mobile/app-screenshots/Earn yield.png", alt: "Lipaworld yield earnings app screen", caption: "Earn Yield on Your Money", group: "ownership", appScreenshot: true },
+        { src: "/images/case-studies/lipaworld-mobile/separation.jpg", alt: "Lipaworld mobile app marketplace and wallet tabs", caption: "Clear Separation, Seamless Access", group: "marketplace", featured: true, description: "Top-level Marketplace and Wallet tabs allow each experience to remain focused while keeping both immediately accessible." },
+        { src: "/images/case-studies/lipaworld-mobile/marketplace-home.jpg", alt: "Lipaworld mobile marketplace home vouchers page", caption: "Marketplace Home (Vouchers Page)", group: "marketplace", featured: true, description: "Vouchers are the primary focus, helping users understand Lipaworld’s value within seconds of opening the app." },
+        { src: "/images/case-studies/lipaworld-mobile/checkout-cart.jpg", alt: "Lipaworld mobile marketplace cart", caption: "Cart (Checkout Entry Point)", group: "marketplace", featured: true, description: "A clear overview lets users confirm intent before deciding how the voucher will be used or sent." },
+        { src: "/images/case-studies/lipaworld-mobile/checkout-lipaworld.jpg", alt: "Lipaworld mobile checkout for sending to a Lipaworld user", caption: "Send to Lipaworld User", group: "marketplace", featured: true, description: "Saved recipients minimize input and make sending to an existing Lipaworld user familiar and fast." },
+        { src: "/images/case-studies/lipaworld-mobile/checkout-external.jpg", alt: "Lipaworld mobile checkout for sending to an external recipient", caption: "Send to Non-Lipaworld User", group: "marketplace", featured: true, description: "The external-recipient flow introduces enough structure for accuracy without feeling technical." },
+        { src: "/images/case-studies/lipaworld-mobile/checkout-self.jpg", alt: "Lipaworld mobile checkout for purchasing for yourself", caption: "Send to Self", group: "marketplace", featured: true, description: "The same checkout system adapts cleanly for users purchasing vouchers for their own use." },
+        { src: "/images/case-studies/lipaworld-mobile/checkout-payment.jpg", alt: "Lipaworld mobile marketplace payment confirmation", caption: "Marketplace Payment", group: "marketplace", featured: true, description: "Cost, payment method, and confirmation come together clearly at the most critical point in the journey." },
+        { src: "/images/case-studies/lipaworld-mobile/marketplace-saved.jpg", alt: "Saved recipients in the Lipaworld marketplace", caption: "Marketplace Saved Recipients", group: "marketplace", featured: true, description: "Saved recipients reduce repetitive input and build confidence in repeat transactions." },
+        { src: "/images/case-studies/lipaworld-mobile/marketplace-users.jpg", alt: "Lipaworld users in marketplace recipients", caption: "Marketplace Lipaworld Users", group: "marketplace", featured: true, description: "Lipaworld users are surfaced clearly so peer-to-peer voucher sending feels native to the ecosystem." },
+        { src: "/images/case-studies/lipaworld-mobile/marketplace-vouchers.jpg", alt: "Owned vouchers in the Lipaworld mobile marketplace", caption: "Owned Vouchers", group: "marketplace", featured: true, description: "Owned vouchers remain visible as assets users can return to, rather than disappearing after a transaction." },
+        { src: "/images/case-studies/lipaworld-mobile/wallet-home.jpg", alt: "Lipaworld mobile wallet home", caption: "Wallet Home", group: "ownership", featured: true, description: "The wallet is presented as a complete financial tool, not a secondary feature attached to the marketplace." },
+        { src: "/images/case-studies/lipaworld-mobile/wallet-send.jpg", alt: "Send money to a Lipaworld user from the wallet", caption: "Wallet — Send Money", group: "ownership", featured: true, description: "The send-money flow uses familiar recipients and direct actions to keep money movement clear." },
+        { src: "/images/case-studies/lipaworld-mobile/wallet-recipient.jpg", alt: "Selecting a recipient in the Lipaworld wallet", caption: "Select Recipient", group: "ownership", featured: true, description: "Recipient selection keeps saved people and relevant account information close to the decision." },
+        { src: "/images/case-studies/lipaworld-mobile/wallet-confirm.jpg", alt: "Lipaworld wallet transfer confirmation", caption: "Transfer Confirmation", group: "ownership", featured: true, description: "The confirmation step brings recipient, amount, and transaction details together before money moves." },
+        { src: "/images/case-studies/lipaworld-mobile/wallet-offramp.jpg", alt: "External bank recipients in the Lipaworld wallet", caption: "Offramp Recipients", group: "ownership", featured: true, description: "External recipients save bank details instead of Lipaworld tags, supporting repeat offramp transactions." },
+        { src: "/images/case-studies/lipaworld-mobile/wallet-users.jpg", alt: "Lipaworld users in wallet recipients", caption: "Wallet Lipaworld Users", group: "ownership", featured: true, description: "Lipaworld users remain clearly distinguished while recipients from previous transactions are saved for reuse." }
+      ]
+    }
   },
   {
     slug: "kinetic-care",
@@ -126,4 +195,10 @@ export const projects: Project[] = [
   }
 ];
 
-export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+export const getProject = (slug: string) =>
+  projects.find((project) => project.slug === slug) ??
+  (slug === "ledgerly"
+    ? projects.find((project) => project.slug === "lipaworld-mobile")
+    : slug === "open-circles"
+      ? projects.find((project) => project.slug === "lipaworld-webapp")
+      : undefined);
