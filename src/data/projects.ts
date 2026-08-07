@@ -1,4 +1,4 @@
-export type CaseStudyImage = { src: string; alt: string; caption: string; group: "marketplace" | "ownership"; description?: string; featured?: boolean; appScreenshot?: boolean; mediaType?: "image" | "video" };
+export type CaseStudyImage = { src: string; alt: string; caption: string; group: "marketplace" | "ownership" | "story"; description?: string; featured?: boolean; appScreenshot?: boolean; mediaType?: "image" | "video"; section?: "context" | "problem" | "exploration" | "decisions" };
 
 export type Project = {
   slug: string;
@@ -13,6 +13,8 @@ export type Project = {
   metric: string;
   tags: string[];
   color: string;
+  status?: string;
+  liveUrl?: string;
   storeLinks?: { ios: string; android: string };
   problem: string;
   insight: string;
@@ -28,6 +30,7 @@ export type Project = {
     explorationTitle?: string;
     decisionsTitle?: string;
     reflectionTitle?: string;
+    showDecisionList?: boolean;
     goals: string[];
     exploration: string;
     decisions: Array<{ title: string; body: string }>;
@@ -176,8 +179,71 @@ export const projects: Project[] = [
     }
   },
   {
-    slug: "kinetic-care",
+    slug: "cuppidart",
     number: "03",
+    title: "Cuppidart — Designing a Digital Love-Letter Experience",
+    kicker: "Case Study / Web MVP / Creative Tools",
+    summary: "An early MVP for composing, personalising, and sending expressive digital love letters in one playful canvas.",
+    year: "In progress",
+    role: "Product & Visual Designer",
+    timeline: "MVP — In progress",
+    impact: "An evolving creative-writing MVP",
+    metric: "MVP",
+    tags: ["Product design", "UX/UI", "Creative tools"],
+    color: "#df7779",
+    status: "MVP · In progress",
+    liveUrl: "https://cupiddart.com/",
+    problem: "Digital messages are easy to send, but they often flatten the personality, pacing, and keepsake quality of a handwritten letter. The MVP explores how a lightweight browser-based tool can make a personal note feel deliberately composed without turning expression into a complex design task.",
+    insight: "How might we make a digital love letter feel personal and expressive while keeping the act of writing simple?",
+    solution: "A single guided canvas that moves from writing to personalisation and sending. People compose the letter first, then shape its mood through text styles, canvases, themes, and stickers before entering a separate send flow.",
+    learnings: "Cuppidart is an evolving MVP, not a finished product. The current release establishes the core creation flow and is helping reveal where the editor, sending experience, responsiveness, accessibility, and content safeguards need more iteration. I’ll continue updating this case study as the product develops.",
+    caseStudy: {
+      scope: "Product Strategy · UX/UI · Visual Design",
+      tools: "Figma",
+      platform: "Responsive Web MVP",
+      contextTitle: "Make a digital note\nfeel deliberately made.",
+      contextBody: "Cuppidart began as an exploration of a simple question: what would make a digital love letter feel considered rather than disposable? The current product is an early MVP focused on the smallest complete journey—from an empty canvas to a personalised letter and a clear sending moment.",
+      problemTitle: "Expression gets lost\nin the speed of chat.",
+      explorationTitle: "Write first,\nthen shape the mood.",
+      decisionsTitle: "One canvas,\nseveral layers of expression.",
+      reflectionTitle: "An MVP designed\nto keep evolving.",
+      showDecisionList: true,
+      goals: [
+        "Keep writing at the centre of the experience",
+        "Offer meaningful personalisation without a complex design tool",
+        "Separate composing from the final sending decision",
+        "Use the MVP to learn before expanding the product"
+      ],
+      exploration: "The sequence was intentionally kept familiar. A person writes the title and message before styling the words or decorating the page. Personalisation then builds in layers—text treatment, canvas, theme, and stickers—so each decision changes the feeling of the same letter without interrupting the act of writing.",
+      decisions: [
+        {
+          title: "Keep composition at the centre",
+          body: "The title and body remain the primary objects on the canvas. Editing starts with the words, while visual controls stay secondary so the product feels like a letter-writing experience rather than a blank design tool."
+        },
+        {
+          title: "Layer personality without leaving the canvas",
+          body: "Text styles, canvas formats, themes, and stickers all update the same composition. The immediate feedback helps people build a mood progressively while preserving their place in the story."
+        },
+        {
+          title: "Make sending a deliberate final moment",
+          body: "The send flow is separated from creation so people can review the letter before committing. This gives the emotional action of sending its own clear confirmation point."
+        }
+      ],
+      images: [
+        { src: "/images/case-studies/Cuppidart/Cover.png", alt: "Cuppidart digital love-letter editor cover", caption: "Cuppidart MVP", group: "story" },
+        { src: "/images/case-studies/Cuppidart/Cuppidart.mp4", alt: "Cuppidart MVP product walkthrough", caption: "The Cuppidart MVP", group: "story", featured: true, mediaType: "video", section: "context", description: "A short end-to-end view of the current MVP: compose a letter, personalise its visual character, and prepare it to be sent." },
+        { src: "/images/case-studies/Cuppidart/Write title and content.mp4", alt: "Writing a title and message in Cuppidart", caption: "Start with the words", group: "story", featured: true, mediaType: "video", section: "exploration", description: "The flow begins with the letter itself. Title and body are given priority before visual choices enter the experience." },
+        { src: "/images/case-studies/Cuppidart/Change Text Style.mp4", alt: "Changing text styles in Cuppidart", caption: "Shape the voice", group: "story", featured: true, mediaType: "video", section: "exploration", description: "Text styling adds tone without moving the writer away from the composition." },
+        { src: "/images/case-studies/Cuppidart/Change Canvas.mp4", alt: "Changing the letter canvas in Cuppidart", caption: "Change the canvas", group: "story", featured: true, mediaType: "video", section: "decisions", description: "Canvas options change the framing of the letter while preserving its content and editing state." },
+        { src: "/images/case-studies/Cuppidart/Change Themes.mp4", alt: "Changing letter themes in Cuppidart", caption: "Set the mood with themes", group: "story", featured: true, mediaType: "video", section: "decisions", description: "Themes provide a faster, more cohesive way to change the visual mood of the entire letter." },
+        { src: "/images/case-studies/Cuppidart/Add Stickers.mp4", alt: "Adding stickers to a Cuppidart letter", caption: "Add playful details", group: "story", featured: true, mediaType: "video", section: "decisions", description: "Stickers add a lighter expressive layer after the main message and visual direction are already established." },
+        { src: "/images/case-studies/Cuppidart/Send Letter modal.mp4", alt: "Opening the send-letter flow in Cuppidart", caption: "Review before sending", group: "story", featured: true, mediaType: "video", section: "decisions", description: "Sending is treated as a distinct final step, giving the writer a clear moment to move from making to sharing." }
+      ]
+    }
+  },
+  {
+    slug: "kinetic-care",
+    number: "04",
     title: "Kinetic Care",
     kicker: "Health / Service Design",
     summary: "A gentler recovery companion for patients rebuilding movement after injury.",

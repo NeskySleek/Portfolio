@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { CaseStudyImage } from "@/data/projects";
 
@@ -13,7 +13,11 @@ function Media({ item, preview = false }: { item: CaseStudyImage; preview?: bool
         src={item.src}
         aria-label={item.alt}
         autoPlay
-        muted={!preview}
+        muted
+        onVolumeChange={(event) => {
+          event.currentTarget.muted = true;
+          event.currentTarget.volume = 0;
+        }}
         loop={!preview}
         playsInline
         controls={preview}
@@ -45,14 +49,47 @@ function Media({ item, preview = false }: { item: CaseStudyImage; preview?: bool
 export function CaseMediaPreview({ items }: { items: CaseStudyImage[] }) {
   const [active, setActive] = useState<CaseStudyImage | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
   const railRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ pointerId: number; x: number; y: number; originX: number; originY: number } | null>(null);
   const reduceMotion = useReducedMotion();
   const isAppScreenshots = items.length > 0 && items.every((item) => item.appScreenshot);
 
+  const resetZoom = () => {
+    setZoom(1);
+    setOffset({ x: 0, y: 0 });
+  };
+
+  const updateZoom = (nextZoom: number) => {
+    const clampedZoom = Math.min(4, Math.max(1, nextZoom));
+    setZoom(clampedZoom);
+    if (clampedZoom === 1) setOffset({ x: 0, y: 0 });
+  };
+
   useEffect(() => {
     if (!active) return;
+    resetZoom();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActive(null);
+      if (event.key === "Escape") {
+        setActive(null);
+        return;
+      }
+      if (active.mediaType === "video") return;
+      if (event.key === "+" || event.key === "=") {
+        event.preventDefault();
+        setZoom((current) => Math.min(4, current + 0.25));
+      } else if (event.key === "-") {
+        event.preventDefault();
+        setZoom((current) => {
+          const next = Math.max(1, current - 0.25);
+          if (next === 1) setOffset({ x: 0, y: 0 });
+          return next;
+        });
+      } else if (event.key === "0") {
+        event.preventDefault();
+        resetZoom();
+      }
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -176,9 +213,64 @@ export function CaseMediaPreview({ items }: { items: CaseStudyImage[] }) {
               <button type="button" className="case-media-close" onClick={() => setActive(null)} aria-label="Close preview">
                 <X aria-hidden="true" />
               </button>
-              <div className={`case-media-modal-content${active.appScreenshot ? " is-app-screenshot" : ""}`}>
-                <Media item={active} preview />
+              <div
+                className={`case-media-modal-content${active.appScreenshot ? " is-app-screenshot" : ""}${zoom > 1 ? " is-zoomed" : ""}`}
+                onWheel={active.mediaType === "video" ? undefined : (event) => {
+                  event.preventDefault();
+                  updateZoom(zoom + (event.deltaY < 0 ? 0.25 : -0.25));
+                }}
+                onDoubleClick={active.mediaType === "video" ? undefined : () => {
+                  if (zoom > 1) resetZoom();
+                  else updateZoom(2);
+                }}
+                onPointerDown={active.mediaType === "video" || zoom === 1 ? undefined : (event) => {
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  dragRef.current = {
+                    pointerId: event.pointerId,
+                    x: event.clientX,
+                    y: event.clientY,
+                    originX: offset.x,
+                    originY: offset.y,
+                  };
+                }}
+                onPointerMove={active.mediaType === "video" ? undefined : (event) => {
+                  const drag = dragRef.current;
+                  if (!drag || drag.pointerId !== event.pointerId) return;
+                  setOffset({
+                    x: drag.originX + event.clientX - drag.x,
+                    y: drag.originY + event.clientY - drag.y,
+                  });
+                }}
+                onPointerUp={(event) => {
+                  if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
+                }}
+                onPointerCancel={() => { dragRef.current = null; }}
+              >
+                {active.mediaType === "video" ? (
+                  <Media item={active} preview />
+                ) : (
+                  <div
+                    className="case-media-zoom-canvas"
+                    style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${zoom})` }}
+                  >
+                    <Media item={active} preview />
+                  </div>
+                )}
               </div>
+              {active.mediaType !== "video" && (
+                <div className="case-media-zoom-controls" aria-label="Image zoom controls">
+                  <button type="button" onClick={() => updateZoom(zoom - 0.25)} disabled={zoom === 1} aria-label="Zoom out">
+                    <Minus aria-hidden="true" />
+                  </button>
+                  <output aria-live="polite">{Math.round(zoom * 100)}%</output>
+                  <button type="button" onClick={() => updateZoom(zoom + 0.25)} disabled={zoom === 4} aria-label="Zoom in">
+                    <Plus aria-hidden="true" />
+                  </button>
+                  <button type="button" onClick={resetZoom} disabled={zoom === 1} aria-label="Fit image to screen">
+                    <RotateCcw aria-hidden="true" />
+                  </button>
+                </div>
+              )}
               <p>{active.caption}</p>
             </motion.div>
           </motion.div>

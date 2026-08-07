@@ -29,7 +29,7 @@ const work: WorkItem[] = [
       android: "https://play.google.com/store/apps/details?id=com.lipaworld",
     },
   },
-  { image: "/figma/cuppidart-cover.png", title: "Cuppidart — Designing a Digital Love-Letter Experience", slug: "cuppidart", caseStudyAvailable: false, liveUrl: null }
+  { image: "/images/case-studies/Cuppidart/Cover.png", title: "Cuppidart — Designing a Digital Love-Letter Experience", slug: "cuppidart", caseStudyAvailable: true, liveUrl: "https://cupiddart.com/" }
 ];
 
 function appStoreUrl(item: WorkItem) {
@@ -105,7 +105,7 @@ export function ProjectCarousel({currentSlug,variant="home"}:{currentSlug?:strin
     const nearest=cards.reduce((best,card,index)=>Math.abs(card.offsetLeft+card.offsetWidth/2-center)<Math.abs(cards[best].offsetLeft+cards[best].offsetWidth/2-center)?index:best,0);
     if(nearest!==active)setActive(nearest);
   };
-  return <section className={`f-projects ${variant==="related"?"case-projects":""}`} id={variant==="home"?"projects":undefined} data-cursor-enabled={cursorEnabled}>
+  return <section className={`f-projects project-carousel-shared ${variant==="related"?"case-projects":""}`} id={variant==="home"?"projects":undefined} data-cursor-enabled={cursorEnabled}>
     <div className="project-heading"><h2>{variant==="related"?"Explore more projects":"My Projects"}</h2><div className="carousel-meta"><span>0{active+1} / 0{items.length}</span><div className="carousel-controls"><button data-cuelume-release="page" onClick={()=>move(-1)} disabled={active===0} aria-label="Previous projects"><ArrowLeft/></button><button data-cuelume-release="page" onClick={()=>move(1)} disabled={active===items.length-1} aria-label="Next projects"><ArrowRight/></button></div></div></div>
     <div className="carousel-window"><div className="f-project-rail" ref={rail} onScroll={cursorEnabled?syncActive:undefined}>{items.map((item,index)=><ProjectSlide item={item} index={index} active={active===index} cursorEnabled={cursorEnabled} onOpen={()=>router.push(`/work/${item.slug}`)} onCursor={(x,y,locked)=>setCursor({visible:true,x,y,locked})} onCursorLeave={()=>setCursor(current=>({...current,visible:false}))} key={item.title}/>)}</div></div>
     <div className={`project-card-cursor${cursor.visible?" is-visible":""}${cursor.locked?" is-locked":""}`} style={{left:cursor.x,top:cursor.y}} aria-hidden="true">{cursor.locked?<><Lock/> Locked</>:"View case study"}</div>
