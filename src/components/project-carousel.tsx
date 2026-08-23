@@ -11,17 +11,19 @@ type WorkItem = {
   image: string;
   title: string;
   slug: string;
+  year: string;
   caseStudyAvailable: boolean;
   liveUrl: string | null;
   storeLinks?: { ios: string; android: string };
 };
 
 const work: WorkItem[] = [
-  { image: "/figma/project-web.png", title: "Defining Lipaworld Marketplace Web App", slug: "lipaworld-webapp", caseStudyAvailable: true, liveUrl: null },
+  { image: "/figma/project-web.png", title: "Defining Lipaworld Marketplace Web App", slug: "lipaworld-webapp", year: "2025", caseStudyAvailable: true, liveUrl: null },
   {
     image: "/figma/project-mobile.png",
     title: "Building the Lipaworld Mobile App: Marketplace × Wallet Integration",
     slug: "lipaworld-mobile",
+    year: "2025",
     caseStudyAvailable: true,
     liveUrl: null,
     storeLinks: {
@@ -29,7 +31,8 @@ const work: WorkItem[] = [
       android: "https://play.google.com/store/apps/details?id=com.lipaworld",
     },
   },
-  { image: "/images/case-studies/Cuppidart/Cover.png", title: "Cuppidart — Designing a Digital Love-Letter Experience", slug: "cuppidart", caseStudyAvailable: true, liveUrl: "https://cupiddart.com/" }
+  { image: "/images/case-studies/Cuppidart/Cover.png", title: "Cuppidart — Designing a Digital Love-Letter Experience", slug: "cuppidart", year: "MVP", caseStudyAvailable: true, liveUrl: "https://cupiddart.com/" },
+  { image: "/images/case-studies/lets-go-drive/Cover.png", title: "Let’s Go Drive — Designing a Clearer Car-Rental Journey", slug: "lets-go-drive", year: "Customer MVP", caseStudyAvailable: true, liveUrl: null }
 ];
 
 function appStoreUrl(item: WorkItem) {
@@ -61,7 +64,7 @@ function ProjectSlide({item,index,active,cursorEnabled,onOpen,onCursor,onCursorL
     <h3>{item.title}</h3><div className="project-actions" onPointerEnter={onCursorLeave}>
       {item.liveUrl||item.storeLinks?<a href={item.liveUrl??item.storeLinks?.android} target="_blank" rel="noreferrer" onClick={event=>{event.stopPropagation();if(item.storeLinks){event.preventDefault();const url=appStoreUrl(item);if(url)window.open(url,"_blank","noopener,noreferrer")}}}><LinkIcon/> {item.storeLinks?"View live app":"View live link"}</a>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Live link unavailable</span>}
       {item.caseStudyAvailable?<Link href={`/work/${item.slug}`} onClick={event=>event.stopPropagation()}><FileText/> View case study</Link>:<span className="project-action-disabled" aria-disabled="true"><Lock/> Case study unavailable</span>}
-      <time>2025</time>
+      <time>{item.year}</time>
     </div>
   </motion.article>;
 }

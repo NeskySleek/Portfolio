@@ -242,8 +242,84 @@ export const projects: Project[] = [
     }
   },
   {
-    slug: "kinetic-care",
+    slug: "lets-go-drive",
     number: "04",
+    title: "Let’s Go Drive — Designing a Clearer Car-Rental Journey",
+    kicker: "Case Study / Mobile App / Mobility",
+    summary: "An end-to-end mobile experience that brings vehicle discovery, rental details, booking, order tracking, and payments into one coherent journey.",
+    year: "Customer MVP",
+    role: "Product Designer",
+    timeline: "Customer MVP · Iterating",
+    impact: "A connected rental journey from search to return",
+    metric: "End-to-end",
+    tags: ["Product design", "UX/UI", "Mobility"],
+    color: "#2f8f83",
+    status: "Customer MVP",
+    problem: "Car-rental journeys ask people to make several high-stakes decisions—where and when to drive, which vehicle fits the trip, what the rental includes, and how the booking will be managed. When these decisions are split across disconnected screens, confidence drops quickly.",
+    insight: "How might we keep people informed and oriented from their first search through booking, pickup, payment, and return?",
+    solution: "A connected mobile journey organized around the trip itself. Discovery begins with location and availability, vehicle details make the offer easier to evaluate, a guided booking flow preserves every choice, and orders and wallet views keep the rental understandable after checkout.",
+    learnings: "A rental product has to communicate continuity as clearly as it communicates inventory. The strongest concepts repeatedly surfaced the current trip, preserved selections between steps, and made operational states visible without overwhelming the core decision.",
+    caseStudy: {
+      scope: "Product Strategy · UX/UI · Interaction Design",
+      tools: "Figma",
+      platform: "Mobile App · Customer MVP",
+      contextTitle: "Plan the drive,\nnot the paperwork.",
+      contextBody: "Let’s Go Drive explores a complete mobile car-rental experience—from onboarding and vehicle discovery to booking, order management, and payment. The design treats every screen as part of one continuous trip rather than a collection of separate transactions.",
+      problemTitle: "Too many decisions,\nnot enough continuity.",
+      explorationTitle: "Organize the product\naround the journey.",
+      decisionsTitle: "Confidence at every\nstep of the rental.",
+      reflectionTitle: "A foundation ready\nfor real-world testing.",
+      showDecisionList: true,
+      goals: [
+        "Make relevant vehicles easy to discover by location and date",
+        "Help people compare a rental with enough detail to decide confidently",
+        "Preserve context across booking, payment, and confirmation",
+        "Make active, upcoming, and completed rentals easy to understand",
+        "Provide clear recovery states when inventory or connectivity is unavailable"
+      ],
+      exploration: "The exploration follows the complete rental journey: brand and splash moments, progressive onboarding and permissions, light and dark discovery, vehicle evaluation, booking, the full order lifecycle, wallet and profile tools, support pages, and recovery states. Reusable variables keep those experiences coherent across themes and changing product conditions.",
+      decisions: [
+        {
+          title: "Begin with trip intent",
+          body: "Location, dates, time, and vehicle needs shape discovery from the start. This keeps recommendations relevant and lets people understand availability before investing effort in a specific car."
+        },
+        {
+          title: "Make the vehicle easy to evaluate",
+          body: "Images, specifications, rental terms, reviews, and pricing are grouped into a progressive detail view so people can answer practical questions without losing the primary booking action."
+        },
+        {
+          title: "Keep the booking context intact",
+          body: "A guided booking sequence carries the selected vehicle and trip details forward. Review and confirmation screens bring the important choices together before payment rather than asking people to remember earlier steps."
+        },
+        {
+          title: "Design beyond checkout",
+          body: "Upcoming, active, and completed orders remain visible alongside search, saved details, and wallet activity. The product continues supporting the renter after a reservation is made."
+        },
+        {
+          title: "Design the system, not only the happy path",
+          body: "Shared variables, theme-aware discovery, support tools, and explicit empty and error states make the experience resilient beyond the primary booking flow."
+        }
+      ],
+      images: [
+        { src: "/images/case-studies/lets-go-drive/Cover.png", alt: "Let’s Go Drive mobile car-rental product cover", caption: "Let’s Go Drive mobile experience", group: "story" },
+        { src: "/images/case-studies/lets-go-drive/Splash Screens.jpg", alt: "Let’s Go Drive splash and introductory screens", caption: "Set the tone before the trip", group: "story", featured: true, section: "context", description: "Brand and introductory moments establish a clear, practical promise before asking the driver to begin setup." },
+        { src: "/images/case-studies/lets-go-drive/Onboarding.jpg", alt: "Let’s Go Drive profile, phone verification, location, permission, and unavailable vehicle screens", caption: "Progressive onboarding and permissions", group: "story", featured: true, section: "context", description: "Profile, verification, location, and permission steps arrive progressively, with a clear unavailable-vehicle state when the trip cannot yet continue." },
+        { src: "/images/case-studies/lets-go-drive/Home.jpg", alt: "Let’s Go Drive light-theme home and vehicle discovery screens", caption: "Location-aware vehicle discovery", group: "story", featured: true, section: "problem", description: "The home experience organizes popular rentals and vehicle categories around the driver’s immediate discovery needs." },
+        { src: "/images/case-studies/lets-go-drive/Home Dark mode.jpg", alt: "Let’s Go Drive dark-theme home and vehicle discovery screens", caption: "One discovery system across themes", group: "story", featured: true, section: "exploration", description: "The same information hierarchy remains legible and familiar when the interface moves into dark mode." },
+        { src: "/images/case-studies/lets-go-drive/Variables.png", alt: "Figma variable collections used for Let’s Go Drive interface tokens and themes", caption: "Reusable interface foundations", group: "story", featured: true, section: "exploration", description: "Shared variables connect button behavior and light–dark presentation, reducing visual drift as the product expands." },
+        { src: "/images/case-studies/lets-go-drive/Empty States.jpg", alt: "Let’s Go Drive unsupported area, offline, temporary issue, and vehicle loading failure states", caption: "Recovery states for real rental conditions", group: "story", featured: true, section: "exploration", description: "Explicit location, connectivity, service, and content states explain what happened and give the driver a practical next step." },
+        { src: "/images/case-studies/lets-go-drive/Vehicle Information.jpg", alt: "Let’s Go Drive rent details, vehicle specifications, features, and reviews", caption: "Evaluate the full rental offer", group: "story", featured: true, section: "decisions", description: "Pricing, owner details, specifications, features, and reviews form one progressive decision surface." },
+        { src: "/images/case-studies/lets-go-drive/Booking Flow.jpg", alt: "Let’s Go Drive dates, add-ons, payment summary, and booking confirmation flow", caption: "Carry every choice into booking", group: "story", featured: true, section: "decisions", description: "Dates, timing, add-ons, payment, totals, and confirmation stay connected so the renter never has to reconstruct the trip." },
+        { src: "/images/case-studies/lets-go-drive/Orders.jpg", alt: "Let’s Go Drive empty, upcoming, active, completed, rating, and rebooking order states", caption: "Support the complete rental lifecycle", group: "story", featured: true, section: "decisions", description: "Order states surface pickup, progress, return, completion, rating, and rebooking information when each becomes relevant." },
+        { src: "/images/case-studies/lets-go-drive/Wallet.jpg", alt: "Let’s Go Drive wallet empty state, balance, transactions, top-up, and withdrawal screens", caption: "Keep payments connected to the trip", group: "story", featured: true, section: "decisions", description: "Wallet setup, transaction history, top-up, and withdrawal support rental activity without competing with discovery." },
+        { src: "/images/case-studies/lets-go-drive/Profile.jpg", alt: "Let’s Go Drive profile, account details, and delete-account screens", caption: "Account control beyond the booking", group: "story", featured: true, section: "decisions", description: "Profile details and transparent account deletion controls keep personal information manageable throughout the relationship." },
+        { src: "/images/case-studies/lets-go-drive/Other Pages.jpg", alt: "Let’s Go Drive preferences, notifications, FAQs, support, and sign-out screens", caption: "Preferences, help, and support", group: "story", featured: true, section: "decisions", description: "Theme and notification preferences sit alongside FAQs, direct support channels, and a clear sign-out confirmation." }
+      ]
+    }
+  },
+  {
+    slug: "kinetic-care",
+    number: "05",
     title: "Kinetic Care",
     kicker: "Health / Service Design",
     summary: "A gentler recovery companion for patients rebuilding movement after injury.",
